@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#ffffff">
   <title>徐嘉皓 (Jiahao Xu) - 个人学术主页</title>
-  <meta name="description" content="徐嘉皓 (Jiahao Xu) 个人学术主页｜香港理工大学量化金融与金融科技硕士在读，关注量化研究、衍生品风控与 AI Agent 智能投研。">
+  <meta name="description" content="徐嘉皓 (Jiahao Xu) 个人学术主页｜香港理工大学量化金融与金融科技硕士在读，关注量化金融、衍生品研究、数据分析与金融科技应用。">
   <meta property="og:title" content="徐嘉皓 (Jiahao Xu) - Academic Homepage">
-  <meta property="og:description" content="MSc Student in Quantitative Finance &amp; FinTech at The Hong Kong Polytechnic University. Quantitative Research, Derivatives Risk Control &amp; AI Agents for FinTech.">
+  <meta property="og:description" content="MSc Student in Quantitative Finance &amp; FinTech at The Hong Kong Polytechnic University.">
   <meta property="og:type" content="website">
   <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
   <link rel="stylesheet" href="assets/css/main.css">
@@ -58,7 +58,7 @@
       <div class="author-card">
         <div class="author-card__top">
           <div class="author-card__avatar">
-            <img src="assets/images/avatar.jpg" alt="徐嘉皓 / Jiahao Xu" width="148" height="148">
+            <img src="assets/images/avatar.jpg" alt="徐嘉皓 / Jiahao Xu" width="130" height="130">
           </div>
           <div class="author-card__identity">
             <h1 class="author-card__name" id="author-name">徐嘉皓</h1>
@@ -75,15 +75,6 @@
                 <circle cx="12" cy="10" r="3"></circle>
               </svg>
               <span id="author-location">香港 · 深圳</span>
-            </span>
-          </li>
-          <li class="author-link-item">
-            <span class="author-link-static">
-              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
-                <path d="M6 12v5c0 2 3 3 6 3s6-1 6-3v-5"></path>
-              </svg>
-              <span id="author-affiliation">香港理工大学 · 应用数学系</span>
             </span>
           </li>
           <li class="author-link-item">
@@ -155,9 +146,7 @@
 
       <!-- 3. Publications -->
       <section class="section" id="publications">
-        <div class="section__header-row">
-          <h2 class="section__title" id="heading-publications">📝 论文成果</h2>
-        </div>
+        <h2 class="section__title" id="heading-publications">📝 论文成果</h2>
         <div class="publication-list" id="publication-list"></div>
       </section>
 
@@ -181,13 +170,42 @@
 
       <!-- 7. Honors, Awards & Skills -->
       <section class="section" id="honors">
-        <h2 class="section__title" id="heading-honors">🏅 荣誉奖项与技能</h2>
+        <div class="section__header-row">
+          <h2 class="section__title" id="heading-honors">🏅 荣誉奖项与技能</h2>
+          <span class="section__hint" id="proof-hint">标有「查看证明」的条目可点击预览证书或材料</span>
+        </div>
         <ul class="honors-list" id="honors-list"></ul>
         <div class="skills-card" id="skills-card"></div>
       </section>
 
       <div class="page-meta" id="page-meta"></div>
     </main>
+  </div>
+
+  <!-- Proof Material Preview Modal -->
+  <div class="proof-modal" id="proof-modal" role="dialog" aria-modal="true" aria-labelledby="proof-modal-title" hidden>
+    <div class="proof-modal__backdrop" data-modal-close></div>
+    <div class="proof-modal__dialog">
+      <div class="proof-modal__header">
+        <div class="proof-modal__title-wrap">
+          <h3 class="proof-modal__title" id="proof-modal-title">证明材料预览</h3>
+          <span class="proof-modal__privacy" id="proof-modal-privacy" hidden>已做隐私脱敏</span>
+        </div>
+        <div class="proof-modal__actions">
+          <a class="proof-modal__open-link" id="proof-modal-open-link" href="#" target="_blank" rel="noopener noreferrer">
+            <span id="proof-modal-open-text">新标签页打开</span>
+            <span aria-hidden="true">&#8599;</span>
+          </a>
+          <button type="button" class="proof-modal__close" id="proof-modal-close" data-modal-close aria-label="Close">&times;</button>
+        </div>
+      </div>
+
+      <div class="proof-modal__tabs" id="proof-modal-tabs" hidden></div>
+
+      <div class="proof-modal__body">
+        <img class="proof-modal__img" id="proof-modal-img" src="" alt="">
+      </div>
+    </div>
   </div>
 
   <!-- Toast Notification -->

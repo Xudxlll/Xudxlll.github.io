@@ -1,7 +1,7 @@
 /* ==========================================================================
    Jiahao Xu (徐嘉皓) - Academic Homepage Interactivity
    - Default language: zh (Chinese), instant toggle to en (English)
-   - BibTeX click-to-copy + inline popover
+   - Interactive proof material hover + lightbox modal (with new-tab link)
    - Email click-to-copy toast
    - Scroll-spy active section highlight & mobile nav drawer
    ========================================================================== */
@@ -11,8 +11,11 @@
 
   const STORAGE_KEY = "jiahao-homepage-lang";
   let currentLang = detectInitialLang();
-  let openBibKey = null;
+  let activeProofId = null;
+  let activeProofIndex = 0;
   let toastTimer = null;
+
+  const DOC_ICON_SVG = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>`;
 
   function detectInitialLang() {
     const params = new URLSearchParams(window.location.search);
@@ -25,7 +28,7 @@
     } catch (_) {
       // Ignore storage access errors
     }
-    return "zh"; // Default Chinese as requested
+    return "zh";
   }
 
   function showToast(message) {
@@ -73,6 +76,16 @@
       .replace(/"/g, "&quot;");
   }
 
+  function setText(id, text) {
+    const el = document.getElementById(id);
+    if (el) el.textContent = text;
+  }
+
+  function renderProofChip(proofId, label) {
+    if (!proofId) return "";
+    return `<button type="button" class="proof-chip" data-proof-open="${proofId}">${DOC_ICON_SVG}<span>${escapeHtml(label)}</span></button>`;
+  }
+
   function renderAll(lang) {
     const data = window.SITE_CONTENT[lang];
     if (!data) return;
@@ -89,9 +102,7 @@
     });
 
     // Brand & Navigation
-    const brand = document.getElementById("nav-brand");
-    if (brand) brand.textContent = data.meta.brand;
-
+    setText("nav-brand", data.meta.brand);
     const navHtml = data.nav
       .map((item) => `<li><a href="#${item.id}" data-section="${item.id}">${item.label}</a></li>`)
       .join("");
@@ -105,7 +116,6 @@
     setText("author-subname", data.sidebar.subname);
     setText("author-bio", data.sidebar.bio);
     setText("author-location", data.sidebar.location);
-    setText("author-affiliation", data.sidebar.affiliation);
     setText("author-email-label", data.sidebar.emailLabel);
     setText("author-platform-label", data.sidebar.platformLabel);
     const emailBtn = document.getElementById("copy-email-btn");
@@ -119,6 +129,9 @@
     setText("heading-internships", data.headings.internships);
     setText("heading-education", data.headings.education);
     setText("heading-honors", data.headings.honors);
+    setText("proof-hint", data.meta.proofHint);
+    setText("proof-modal-open-text", data.meta.modalOpenNewTab);
+    setText("proof-modal-privacy", data.meta.modalRedacted);
 
     // 1. About Me
     const aboutEl = document.getElementById("about-content");
@@ -130,23 +143,25 @@
     const newsEl = document.getElementById("news-list");
     if (newsEl) {
       newsEl.innerHTML = data.news
-        .map(
-          (item) => `
-          <div class="news-item">
+        .map((item) => {
+          const rowClass = item.proofId ? "news-item is-proof-row" : "news-item";
+          const rowAttr = item.proofId ? ` data-proof-row="${item.proofId}"` : "";
+          const chip = item.proofId ? renderProofChip(item.proofId, item.proofLabel || data.meta.viewProof) : "";
+          return `
+          <div class="${rowClass}"${rowAttr}>
             <span class="news-date">${item.date}</span>
-            <div class="news-text">${item.html}</div>
-          </div>`
-        )
+            <div class="news-text">${item.html}${chip}</div>
+          </div>`;
+        })
         .join("");
     }
 
-    // 3. Publications
+    // 3. Publications (clean — no BibTeX clutter)
     const pubEl = document.getElementById("publication-list");
     if (pubEl) {
       pubEl.innerHTML = data.publications
-        .map((pub) => {
-          const isOpen = openBibKey === pub.key;
-          return `
+        .map(
+          (pub) => `
           <article class="publication-item">
             <div class="paper-thumb">
               <img src="${pub.image}" alt="${escapeHtml(pub.imageAlt)}" loading="lazy">
@@ -161,27 +176,14 @@
               <p class="paper-summary">${pub.summary}</p>
               <div class="paper-actions">
                 <a class="pill-btn pill-btn--paper" href="${pub.doi}" target="_blank" rel="noopener noreferrer">
-                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-                    <polyline points="14 2 14 8 20 8"></polyline>
-                  </svg>
+                  ${DOC_ICON_SVG}
                   <span>${data.meta.paperBtn}</span>
                 </a>
-                <button type="button" class="pill-btn pill-btn--bib ${isOpen ? "is-open" : ""}" data-bib-key="${pub.key}">
-                  <span>${data.meta.bibBtn}</span>
-                </button>
                 <span class="pill-btn pill-btn--tag">${pub.roleTag}</span>
               </div>
-              <div class="bib-popover" id="bib-${pub.key}" ${isOpen ? "" : "hidden"}>
-                <div class="bib-popover__header">
-                  <span>${data.meta.bibHeader}</span>
-                  <button type="button" class="bib-popover__close" data-bib-close="${pub.key}" aria-label="Close">&times;</button>
-                </div>
-                <pre>${escapeHtml(pub.bibtex)}</pre>
-              </div>
             </div>
-          </article>`;
-        })
+          </article>`
+        )
         .join("");
     }
 
@@ -189,8 +191,14 @@
     const projEl = document.getElementById("project-grid");
     if (projEl) {
       projEl.innerHTML = data.projects
-        .map(
-          (proj) => `
+        .map((proj) => {
+          let actionHtml = "";
+          if (proj.linkUrl) {
+            actionHtml = `<a class="project-card__link" href="${proj.linkUrl}" target="_blank" rel="noopener noreferrer">${proj.linkLabel} &rarr;</a>`;
+          } else if (proj.proofId) {
+            actionHtml = `<button type="button" class="project-card__proof-btn" data-proof-open="${proj.proofId}">${DOC_ICON_SVG}<span>${escapeHtml(proj.proofLabel || data.meta.viewCert)}</span></button>`;
+          }
+          return `
           <article class="project-card ${proj.featured ? "project-card--featured" : ""}">
             <div class="project-card__banner">
               <img src="${proj.image}" alt="${escapeHtml(proj.title)}" loading="lazy">
@@ -207,15 +215,11 @@
                 <div class="tag-row">
                   ${proj.tags.map((t) => `<span class="mini-tag">${t}</span>`).join("")}
                 </div>
-                ${
-                  proj.linkUrl
-                    ? `<a class="project-card__link" href="${proj.linkUrl}" target="_blank" rel="noopener noreferrer">${proj.linkLabel} &rarr;</a>`
-                    : ""
-                }
+                ${actionHtml}
               </div>
             </div>
-          </article>`
-        )
+          </article>`;
+        })
         .join("");
     }
 
@@ -245,9 +249,12 @@
     const eduEl = document.getElementById("education-list");
     if (eduEl) {
       eduEl.innerHTML = data.education
-        .map(
-          (edu) => `
-          <article class="edu-item">
+        .map((edu) => {
+          const cardClass = edu.proofId ? "edu-item edu-item--clickable" : "edu-item";
+          const cardAttr = edu.proofId ? ` data-proof-row="${edu.proofId}"` : "";
+          const chip = edu.proofId ? renderProofChip(edu.proofId, edu.proofLabel || data.meta.viewProof) : "";
+          return `
+          <article class="${cardClass}"${cardAttr}>
             <div class="edu-item__logo">
               <img src="${edu.logo}" alt="${escapeHtml(edu.logoAlt)}">
             </div>
@@ -264,11 +271,12 @@
                       `<span class="edu-badge ${idx >= 2 ? "edu-badge--amber" : ""}">${b}</span>`
                   )
                   .join("")}
+                ${chip}
               </div>
               <p class="edu-item__detail">${edu.detail}</p>
             </div>
-          </article>`
-        )
+          </article>`;
+        })
         .join("");
     }
 
@@ -276,26 +284,30 @@
     const honorsEl = document.getElementById("honors-list");
     if (honorsEl) {
       honorsEl.innerHTML = data.honors
-        .map(
-          (h) => `
-          <li class="honor-item">
+        .map((h) => {
+          const rowClass = h.proofId ? "honor-item is-proof-row" : "honor-item";
+          const rowAttr = h.proofId ? ` data-proof-row="${h.proofId}"` : "";
+          const chip = h.proofId ? renderProofChip(h.proofId, h.proofLabel || data.meta.viewProof) : "";
+          return `
+          <li class="${rowClass}"${rowAttr}>
             <span class="honor-item__date">${h.date}</span>
-            <span class="honor-item__text">${h.text}<span class="honor-level">${h.level}</span></span>
-          </li>`
-        )
+            <span class="honor-item__text">${h.text}<span class="honor-level">${h.level}</span>${chip}</span>
+          </li>`;
+        })
         .join("");
     }
 
     const skillsEl = document.getElementById("skills-card");
     if (skillsEl) {
       skillsEl.innerHTML = data.skills
-        .map(
-          (s) => `
+        .map((s) => {
+          const chip = s.proofId ? renderProofChip(s.proofId, s.proofLabel || data.meta.viewProof) : "";
+          return `
           <div class="skills-row">
             <span class="skills-row__label">${s.label}</span>
-            <span class="skills-row__value">${s.value}</span>
-          </div>`
-        )
+            <span class="skills-row__value">${s.value}${chip}</span>
+          </div>`;
+        })
         .join("");
     }
 
@@ -305,12 +317,74 @@
       metaEl.innerHTML = `<span>${data.meta.footerLeft}</span><span>${data.meta.footerRight}</span>`;
     }
 
+    // Refresh modal labels if open during language switch
+    if (activeProofId) {
+      renderProofModal();
+    }
+
     updateActiveNav();
   }
 
-  function setText(id, text) {
-    const el = document.getElementById(id);
-    if (el) el.textContent = text;
+  function openProofModal(proofId, index) {
+    const gallery = window.PROOF_GALLERIES && window.PROOF_GALLERIES[proofId];
+    if (!gallery || !gallery.items.length) return;
+    activeProofId = proofId;
+    activeProofIndex = Math.max(0, Math.min(index || 0, gallery.items.length - 1));
+    renderProofModal();
+    const modal = document.getElementById("proof-modal");
+    if (modal) {
+      modal.hidden = false;
+      document.body.classList.add("modal-open");
+    }
+  }
+
+  function closeProofModal() {
+    const modal = document.getElementById("proof-modal");
+    if (modal) modal.hidden = true;
+    document.body.classList.remove("modal-open");
+    activeProofId = null;
+    activeProofIndex = 0;
+  }
+
+  function renderProofModal() {
+    const gallery = window.PROOF_GALLERIES && window.PROOF_GALLERIES[activeProofId];
+    if (!gallery) return;
+
+    const item = gallery.items[activeProofIndex] || gallery.items[0];
+    setText("proof-modal-title", gallery.title[currentLang] || gallery.title.zh);
+
+    const privacyEl = document.getElementById("proof-modal-privacy");
+    if (privacyEl) {
+      privacyEl.hidden = !gallery.redacted;
+      privacyEl.textContent = window.SITE_CONTENT[currentLang].meta.modalRedacted;
+    }
+
+    const imgEl = document.getElementById("proof-modal-img");
+    if (imgEl) {
+      imgEl.src = item.src;
+      imgEl.alt = item.label[currentLang] || item.label.zh;
+    }
+
+    const openLink = document.getElementById("proof-modal-open-link");
+    if (openLink) {
+      openLink.href = item.src;
+    }
+
+    const tabsEl = document.getElementById("proof-modal-tabs");
+    if (tabsEl) {
+      if (gallery.items.length > 1) {
+        tabsEl.hidden = false;
+        tabsEl.innerHTML = gallery.items
+          .map(
+            (it, idx) =>
+              `<button type="button" class="proof-modal__tab ${idx === activeProofIndex ? "is-active" : ""}" data-proof-tab="${idx}">${escapeHtml(it.label[currentLang] || it.label.zh)}</button>`
+          )
+          .join("");
+      } else {
+        tabsEl.hidden = true;
+        tabsEl.innerHTML = "";
+      }
+    }
   }
 
   function setLanguage(lang) {
@@ -374,54 +448,48 @@
       });
     }
 
-    // BibTeX buttons (delegated)
-    const pubList = document.getElementById("publication-list");
-    if (pubList) {
-      pubList.addEventListener("click", async (e) => {
-        const closeBtn = e.target.closest("[data-bib-close]");
-        if (closeBtn) {
-          openBibKey = null;
-          renderAll(currentLang);
-          return;
-        }
+    // Proof preview delegation (buttons and clickable rows)
+    document.addEventListener("click", (e) => {
+      // Close modal
+      if (e.target.closest("[data-modal-close]")) {
+        closeProofModal();
+        return;
+      }
 
-        const bibBtn = e.target.closest("[data-bib-key]");
-        if (!bibBtn) return;
+      // Switch proof tab inside modal
+      const tabBtn = e.target.closest("[data-proof-tab]");
+      if (tabBtn && activeProofId) {
+        activeProofIndex = Number(tabBtn.dataset.proofTab) || 0;
+        renderProofModal();
+        return;
+      }
 
-        const key = bibBtn.dataset.bibKey;
-        const data = window.SITE_CONTENT[currentLang];
-        const pub = data.publications.find((p) => p.key === key);
-        if (!pub) return;
+      // Open proof from explicit chip/button
+      const openBtn = e.target.closest("[data-proof-open]");
+      if (openBtn) {
+        e.stopPropagation();
+        openProofModal(openBtn.dataset.proofOpen, 0);
+        return;
+      }
 
-        if (openBibKey === key) {
-          openBibKey = null;
-          renderAll(currentLang);
-          return;
-        }
+      // Open proof from clickable row/card (unless clicking an inner external link)
+      const proofRow = e.target.closest("[data-proof-row]");
+      if (proofRow && !e.target.closest("a")) {
+        openProofModal(proofRow.dataset.proofRow, 0);
+      }
+    });
 
-        openBibKey = key;
-        renderAll(currentLang);
-        await copyToClipboard(pub.bibtex);
-
-        const freshBtn = pubList.querySelector(`[data-bib-key="${key}"]`);
-        if (freshBtn) {
-          freshBtn.classList.add("is-copied");
-          const span = freshBtn.querySelector("span");
-          if (span) span.textContent = data.meta.bibCopied;
-          setTimeout(() => {
-            if (span) span.textContent = window.SITE_CONTENT[currentLang].meta.bibBtn;
-            freshBtn.classList.remove("is-copied");
-          }, 1800);
-        }
-        showToast(data.meta.copiedBib);
-      });
-    }
-
-    // Close BibTeX popover with Escape
+    // Keyboard support for modal (Escape, Left/Right arrows)
     document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && openBibKey) {
-        openBibKey = null;
-        renderAll(currentLang);
+      if (!activeProofId) return;
+      if (e.key === "Escape") {
+        closeProofModal();
+      } else if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+        const gallery = window.PROOF_GALLERIES[activeProofId];
+        if (!gallery || gallery.items.length < 2) return;
+        const delta = e.key === "ArrowRight" ? 1 : -1;
+        activeProofIndex = (activeProofIndex + delta + gallery.items.length) % gallery.items.length;
+        renderProofModal();
       }
     });
 

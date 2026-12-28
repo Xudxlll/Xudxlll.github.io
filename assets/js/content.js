@@ -1,7 +1,113 @@
 /* ==========================================================================
    Bilingual Content Store (Default: zh | Toggle: en)
-   Edit this file to update any text on the homepage.
+   Edit this file to update any text or proof links on the homepage.
    ========================================================================== */
+
+window.PROOF_GALLERIES = {
+  cambridge: {
+    redacted: false,
+    title: {
+      zh: "剑桥大学跨学科暑期学校 · 证明与推荐信",
+      en: "Cambridge Interdisciplinary Summer School · Certificates & References"
+    },
+    items: [
+      {
+        src: "assets/proofs/proof-cambridge-cert.jpg",
+        label: { zh: "结业证书", en: "Certificate" }
+      },
+      {
+        src: "assets/proofs/proof-cambridge-grade.jpg",
+        label: { zh: "成绩单 (A- / 83)", en: "Grading Report (A-)" }
+      },
+      {
+        src: "assets/proofs/proof-cambridge-rec-individual.jpg",
+        label: { zh: "优秀个人推荐信", en: "Individual Reference" }
+      },
+      {
+        src: "assets/proofs/proof-cambridge-rec-team.jpg",
+        label: { zh: "优秀小组推荐信", en: "Winning Team Reference" }
+      }
+    ]
+  },
+  polyuOffer: {
+    redacted: true,
+    title: {
+      zh: "香港理工大学 · 录取通知书（脱敏版）",
+      en: "The Hong Kong Polytechnic University · Notice of Offer"
+    },
+    items: [
+      {
+        src: "assets/proofs/proof-polyu-offer.jpg",
+        label: { zh: "录取通知书", en: "Notice of Offer" }
+      }
+    ]
+  },
+  jxnuHonors: {
+    redacted: true,
+    title: {
+      zh: "江西师范大学 · 荣誉学士学位证书（脱敏版）",
+      en: "Jiangxi Normal University · Honors Bachelor's Degree"
+    },
+    items: [
+      {
+        src: "assets/proofs/proof-jxnu-honors.jpg",
+        label: { zh: "荣誉学士学位证书", en: "Honors Degree" }
+      }
+    ]
+  },
+  tarena2026: {
+    redacted: false,
+    title: {
+      zh: "AIDTN2605 全国项目峰会 · 第二名荣誉证书",
+      en: "AIDTN2605 National Project Summit · 2nd Place Certificate"
+    },
+    items: [
+      {
+        src: "assets/proofs/proof-tarena-2026.jpg",
+        label: { zh: "荣誉证书", en: "Certificate" }
+      }
+    ]
+  },
+  enterprise2024: {
+    redacted: false,
+    title: {
+      zh: "2024 年全国企业竞争模拟大赛 · 全国一等奖",
+      en: "2024 National Enterprise Competition Simulation · National 1st Prize"
+    },
+    items: [
+      {
+        src: "assets/proofs/proof-enterprise-2024.jpg",
+        label: { zh: "全国一等奖证书", en: "1st Prize Certificate" }
+      }
+    ]
+  },
+  eastmoney2024: {
+    redacted: false,
+    title: {
+      zh: "第九届“东方财富杯”全国大学生金融挑战赛 · 省赛一等奖",
+      en: "9th EastMoney Cup National Financial Challenge · Provincial 1st Prize"
+    },
+    items: [
+      {
+        src: "assets/proofs/proof-eastmoney-2024.jpg",
+        label: { zh: "省赛一等奖证书", en: "Provincial 1st Prize" }
+      }
+    ]
+  },
+  ielts: {
+    redacted: true,
+    title: {
+      zh: "雅思学术类成绩单 · 总分 7.0（脱敏版）",
+      en: "IELTS Academic Test Report Form · Overall 7.0"
+    },
+    items: [
+      {
+        src: "assets/proofs/proof-ielts.jpg",
+        label: { zh: "雅思成绩单", en: "IELTS TRF" }
+      }
+    ]
+  }
+};
 
 window.SITE_CONTENT = {
   zh: {
@@ -10,11 +116,13 @@ window.SITE_CONTENT = {
       title: "徐嘉皓 (Jiahao Xu) - 个人学术主页",
       brand: "徐嘉皓",
       copiedEmail: "已复制邮箱：13044955627@163.com",
-      copiedBib: "已复制 BibTeX 引用",
-      bibBtn: "BIB",
-      bibCopied: "已复制",
-      bibHeader: "BibTeX 引用",
       paperBtn: "论文原文 (DOI)",
+      viewProof: "查看证明",
+      viewCert: "查看证书",
+      viewDocs: "证书与推荐信",
+      proofHint: "带「查看证明」标签的条目可悬停点击预览，并支持新标签页打开",
+      modalOpenNewTab: "新标签页打开",
+      modalRedacted: "已做隐私脱敏",
       footerLeft: "© 2026 徐嘉皓 (Jiahao Xu)",
       footerRight: "托管于 GitHub Pages · 中英双语学术主页"
     },
@@ -32,7 +140,6 @@ window.SITE_CONTENT = {
       subname: "Jiahao Xu",
       bio: "香港理工大学 · 量化金融与金融科技硕士在读",
       location: "香港 · 深圳",
-      affiliation: "应用数学系 (GPA 4.0/4.3)",
       emailLabel: "13044955627@163.com",
       emailTitle: "点击复制邮箱",
       platformLabel: "QuantWork 平台"
@@ -48,34 +155,48 @@ window.SITE_CONTENT = {
     },
     aboutParagraphs: [
       `我是<strong>徐嘉皓（Jiahao Xu）</strong>，目前就读于 <a class="org-chip org-chip--polyu" href="https://www.polyu.edu.hk/ama/" target="_blank" rel="noopener noreferrer"><img class="org-chip__logo" src="assets/images/logo-polyu.png" alt="PolyU">香港理工大学</a> 计算机及数学科学学院应用数学系，攻读<strong>量化金融与金融科技（Quantitative Finance &amp; FinTech）</strong>硕士学位（预计 2027 年 3 月毕业，GPA <strong>4.0/4.3</strong>，年级 <strong>Top 5%</strong>）。`,
-      `此前，我于 2025 年本科毕业于 <a class="org-chip org-chip--jxnu" href="https://www.jxnu.edu.cn/" target="_blank" rel="noopener noreferrer"><img class="org-chip__logo" src="assets/images/logo-jxnu.png" alt="JXNU">江西师范大学</a> 财政金融学院国际会计学（ISEC）专业，获<strong>荣誉学士学位</strong>、优秀毕业生与优秀毕业论文。我也曾在<strong>深圳市德远投资有限公司</strong>与<strong>东北证券</strong>数字金融部从事量化研究及宏观策略研究实习，兼具财务基本面理解与量化建模能力。`,
-      `<strong>研究与实践方向：</strong>聚焦<strong>量化研究与多因子建模</strong>、<strong>衍生品波动率曲面与风控</strong>，以及 <strong>AI Agent 智能投研系统</strong>。近期我独立设计、开发并上线了全链路 AI 量化投研平台 <a href="https://quantwork.space" target="_blank" rel="noopener noreferrer"><strong>QuantWork</strong></a>，探索如何通过无前视偏差回测与信源隔离的多智能体架构降低量化研究门槛。`,
-      `<strong>交流与机会：</strong>长期欢迎关于量化研究、金融科技与 AI 投研产品的交流探讨；目前意向在<strong>深圳</strong>发展 <strong>AI 产品、商业分析或量化金融科技</strong>相关方向，欢迎通过 <a href="mailto:13044955627@163.com">邮件联系</a>。`
+      `此前，我于 2025 年本科毕业于 <a class="org-chip org-chip--jxnu" href="https://www.jxnu.edu.cn/" target="_blank" rel="noopener noreferrer"><img class="org-chip__logo" src="assets/images/logo-jxnu.png" alt="JXNU">江西师范大学</a> 财政金融学院国际会计学（ISEC）专业（年级 <strong>Top 10%</strong>），获<strong>荣誉学士学位</strong>、优秀毕业生与优秀毕业论文；2024 年暑期赴英国剑桥大学参加跨学科夏校并获优秀个人及优秀小组双封推荐信。我也曾在<strong>深圳市德远投资有限公司</strong>与<strong>东北证券</strong>数字金融部实习，兼具财务分析功底与量化建模经验。`,
+      `<strong>研究与实践方向：</strong>关注<strong>量化研究与多因子建模</strong>、<strong>衍生品波动率与风控</strong>，以及 <strong>AI 辅助投研工具</strong>。近期我独立开发并上线了个人量化投研平台 <a href="https://quantwork.space" target="_blank" rel="noopener noreferrer"><strong>QuantWork</strong></a>，将行情财务数据、策略回测与 AI 研报辅助整合到同一工作台，方便自己和个人研究者更高效地验证想法。`,
+      `<strong>交流与机会：</strong>长期欢迎关于量化研究、金融市场与数据应用的交流探讨；目前意向在<strong>深圳</strong>发展，重点关注<strong>量化金融</strong>、<strong>券商方向</strong>、<strong>商业分析与数据分析</strong>，以及<strong>运营或产品</strong>相关机会，欢迎通过 <a href="mailto:13044955627@163.com">邮件联系</a>。`
     ],
     news: [
       {
-        date: "2026.09",
-        html: `🏆 获颁<strong>香港理工大学应用数学系优秀授课型研究生奖学金</strong>（年级前 5 名），并获<strong>第五届中国研究生金融科技创新大赛全国三等奖</strong>。`
+        date: "2026.10",
+        html: `🏆 获<strong>第五届中国研究生金融科技创新大赛全国三等奖</strong>（商品期权风险监控与预警原型）。`
       },
       {
         date: "2026.09",
-        html: `💼 加入<strong>深圳市德远投资有限公司</strong>担任量化研究实习生，开展股指期货（IF）跨期套利及股指期权（IO）波动率曲面择时研究。`
+        html: `💼 加入<strong>深圳市德远投资有限公司</strong>担任量化研究实习生，开展股指期货（IF）跨期与股指期权（IO）波动率择时研究。`
+      },
+      {
+        date: "2026.09",
+        html: `🎖️ 获颁<strong>香港理工大学应用数学系优秀授课型研究生奖学金</strong>。`
       },
       {
         date: "2026.07",
-        html: `🥈 独立搭建的金融研究 AI 工作流（百度千帆 + 广发证券财经 MCP）获<strong>达内全国项目峰会第二名</strong>。`
+        html: `🥈 独立搭建的金融研究 AI 工作流（百度千帆 + 广发证券财经 MCP）获 <strong>AIDTN2605 全国项目峰会第二名</strong>。`,
+        proofId: "tarena2026",
+        proofLabel: "查看证书"
       },
       {
         date: "2026.01",
-        html: `🚀 独立定义、开发并上线全链路智能量化投研平台 <a href="https://quantwork.space" target="_blank" rel="noopener noreferrer"><strong>QuantWork</strong></a>，集成防前视偏差回测与 Multi-Agent 投研助手。`
+        html: `🚀 独立开发并上线个人量化投研平台 <a href="https://quantwork.space" target="_blank" rel="noopener noreferrer"><strong>QuantWork</strong></a>，整合行情数据、回测引擎与 AI 辅助研报流程。`
       },
       {
         date: "2025.09",
-        html: `🎓 入学<strong>香港理工大学</strong>应用数学系，攻读量化金融与金融科技硕士学位。`
+        html: `🎓 入学<strong>香港理工大学</strong>应用数学系，攻读量化金融与金融科技硕士学位。`,
+        proofId: "polyuOffer",
+        proofLabel: "录取通知书"
       },
       {
         date: "2025.06",
-        html: `🎓 毕业于<strong>江西师范大学</strong>（获荣誉学士学位、优秀毕业生及优秀论文），并于暑期加入<strong>东北证券</strong>数字金融部担任宏观及策略研究实习生。`
+        html: `💼 加入<strong>东北证券</strong>数字金融部担任宏观及策略研究员（实习生），参与宏观指标库维护与股债阶段复盘。`
+      },
+      {
+        date: "2025.06",
+        html: `🎓 毕业于<strong>江西师范大学</strong>，获<strong>荣誉学士学位</strong>、优秀毕业生及优秀毕业论文。`,
+        proofId: "jxnuHonors",
+        proofLabel: "荣誉学位证"
       },
       {
         date: "2025.01",
@@ -83,12 +204,23 @@ window.SITE_CONTENT = {
       },
       {
         date: "2024.08",
-        html: `📄 独立一作论文发表于 <strong>AEDMR 2024</strong>（EI 检索）；同年 7 月带队获<strong>全国企业竞争模拟大赛全国一等奖</strong>。`
+        html: `🏛️ 赴英国<strong>剑桥大学（Murray Edwards College）</strong>参加跨学科暑期学校，总评 <strong>A-（Excellent）</strong>，获<strong>优秀个人</strong>与<strong>优秀小组</strong>双封教授推荐信。`,
+        proofId: "cambridge",
+        proofLabel: "证书与推荐信"
+      },
+      {
+        date: "2024.08",
+        html: `📄 独立一作论文发表于 <strong>AEDMR 2024</strong>（EI 检索）。`
+      },
+      {
+        date: "2024.06",
+        html: `🏆 带队获 <strong>2024 年全国企业竞争模拟大赛全国一等奖</strong>（数智沙盘赛道）。`,
+        proofId: "enterprise2024",
+        proofLabel: "查看证书"
       }
     ],
     publications: [
       {
-        key: "kang2025ceo",
         badge: "FRL 2025 · SSCI",
         image: "assets/images/paper-frl-2025.svg",
         imageAlt: "CEO financial background and corporate financialization 机制图",
@@ -97,11 +229,9 @@ window.SITE_CONTENT = {
         venueHtml: `<em>Finance Research Letters</em>, Vol. 71, 106382, Jan 2025`,
         summary: "基于 2008–2022 年中国 A 股上市公司面板数据，采用固定效应回归、稳健性与异质性检验，实证揭示具有金融背景的 CEO 通过提升管理者过度自信与缓解企业融资约束显著促进企业金融化，且该效应在非国有企业和低现金流企业中更为突出。",
         doi: "https://doi.org/10.1016/j.frl.2024.106382",
-        roleTag: "SSCI Q1 · 二作",
-        bibtex: `@article{kang2025ceo,\n  title={CEO financial background and corporate financialization},\n  author={Kang, Dan and Xu, Jiahao and Tong, Qiye and Li, Jiayan},\n  journal={Finance Research Letters},\n  volume={71},\n  pages={106382},\n  year={2025},\n  publisher={Elsevier},\n  doi={10.1016/j.frl.2024.106382}\n}`
+        roleTag: "SSCI Q1 · 二作"
       },
       {
-        key: "xu2024esg",
         badge: "AEDMR 2024 · EI",
         image: "assets/images/paper-esg-2024.svg",
         imageAlt: "企业数字化转型与 ESG 表现门槛效应研究图",
@@ -110,20 +240,19 @@ window.SITE_CONTENT = {
         venueHtml: `<em>Advances in Economic Development and Management Research (AEDMR)</em>, Vol. 3(1), pp. 58–63, Aug 2024`,
         summary: "基于 2015–2021 年 24,643 个中国 A 股样本，结合年报文本数字化指标、华证 ESG 评级与财务治理变量，通过多元回归、分位数回归、Bootstrap 重抽样与共线性诊断，证实企业数字化转型对 ESG 表现存在显著正向促进与门槛放大效应。",
         doi: "https://doi.org/10.61935/aedmr.3.1.2024.p58",
-        roleTag: "EI · 独立一作",
-        bibtex: `@article{xu2024exploring,\n  title={Exploring the Mechanisms of Corporate Digital Transformation's Impact on ESG Performance in the Context of Dual Carbon Goals: Evidence from China},\n  author={Xu, Jiahao},\n  journal={Advances in Economic Development and Management Research},\n  volume={3},\n  number={1},\n  pages={58--63},\n  year={2024},\n  doi={10.61935/aedmr.3.1.2024.p58}\n}`
+        roleTag: "EI · 独立一作"
       }
     ],
     projects: [
       {
         featured: true,
         image: "assets/images/proj-quantwork.svg",
-        category: "AI FINTECH PLATFORM",
+        category: "QUANT WORKBENCH",
         period: "2026.01 – 至今",
-        title: "QuantWork 智能量化投研平台",
-        highlight: "🚀 独立全栈上线 · 产品负责人 / 独立开发者",
-        desc: "从 0 到 1 设计并上线全链路 Web 量化投研工作台。内置单因子分层、多因子与信号策略三类防前视偏差回测引擎（强制对齐停牌、涨跌停与真实交易成本），并构建“规划 + 查数 + 研报 + 操作 + 报告合成”五模块 Multi-Agent 投研助手，通过本地只读 SQL 与联网检索信源隔离显著抑制幻觉。",
-        tags: ["Full-Stack", "Multi-Agent", "Backtest Engine", "Read-Only SQL"],
+        title: "QuantWork 个人量化投研平台",
+        highlight: "🚀 独立全栈上线 · 产品定义与开发",
+        desc: "从 0 到 1 独立开发并上线的 Web 量化投研工作台。整合行情与财务看板、自定义因子库及单因子分层/多因子/信号策略三类贴近实盘约束的回测流程，同时集成 AI 投研助手，将本地数据查询、联网资讯检索与结构化研报生成串联起来，提升日常研究效率。",
+        tags: ["Python", "SQL", "Backtesting", "AI Workflow"],
         linkUrl: "https://quantwork.space",
         linkLabel: "quantwork.space (内测)"
       },
@@ -135,9 +264,7 @@ window.SITE_CONTENT = {
         title: "商品期权风险监控与预警原型",
         highlight: "🏆 第五届中国研究生金融科技创新大赛 全国三等奖",
         desc: "面向期货公司商品期权风控场景，开发覆盖 35 个商品品种的量化监控原型。清洗 15 分钟频报价，基于总方差框架拟合隐含波动率曲面与网格化 Greeks 风险曲面，提取期限结构、报价约束与 Greeks 集中度等 12 项证据，结合分位阈值与状态机输出 0–3 级可追溯预警。",
-        tags: ["Python", "IV Surface", "Greeks", "State Machine"],
-        linkUrl: "",
-        linkLabel: ""
+        tags: ["Python", "IV Surface", "Greeks", "Risk Control"]
       },
       {
         featured: false,
@@ -147,21 +274,19 @@ window.SITE_CONTENT = {
         title: "中证 1000 多因子选股研究",
         highlight: "📈 RankICIR 年化 17.07% · 累计收益 35.52%",
         desc: "基于中证 1000 历史成分股日线构建候选因子库，对比 RankICIR 与 Elastic Net 滚动特征筛选（每年最多选 8 因子）。在含整手、佣金、印花税、滑点与 ST 约束的回测中（2024.11–2026.11，持股 50 只、20 日调仓）：RankICIR 最大回撤 16.64%；Elastic Net 年化 11.58%、最大回撤 13.97%。",
-        tags: ["Multi-Factor", "RankICIR", "Elastic Net", "A-Share"],
-        linkUrl: "",
-        linkLabel: ""
+        tags: ["Multi-Factor", "RankICIR", "Elastic Net", "A-Share"]
       },
       {
         featured: false,
         image: "assets/images/proj-ai-workflow.svg",
-        category: "LLM AGENT WORKFLOW",
+        category: "AI WORKFLOW · MCP",
         period: "2026.06 – 2026.07",
         title: "金融研究 AI 工作流（百度千帆 + MCP）",
-        highlight: "🥈 达内全国项目峰会 第二名",
+        highlight: "🥈 AIDTN2605 全国项目峰会 第二名",
         desc: "面向金融信息检索与研报生成需求，独立完成场景梳理、意图识别分支路由与百度千帆工作流搭建。接入百度搜索与广发证券财经 MCP，实现从自然语言提问、外部财经工具调用到结构化深度研究报告生成的自动化闭环。",
         tags: ["Baidu Qianfan", "MCP", "Intent Routing", "Report Gen"],
-        linkUrl: "",
-        linkLabel: ""
+        proofId: "tarena2026",
+        proofLabel: "查看获奖证书"
       },
       {
         featured: false,
@@ -171,9 +296,7 @@ window.SITE_CONTENT = {
         title: "基于 YOLOv8 的 K 线价格形态检测系统",
         highlight: "🎯 6 类经典技术形态自动定位与视频流可视化",
         desc: "基于开源项目完成预训练模型部署、推理与解析，支持头肩顶/底、双顶/底、三角形等六类图表形态的截图及视频检测标注；跨多图表样式、缩放比例与时间周期开展置信度及 IoU 阈值消融测试，系统评估模型误检与漏检边界。",
-        tags: ["YOLOv8", "PyTorch", "OpenCV", "Technical Patterns"],
-        linkUrl: "",
-        linkLabel: ""
+        tags: ["YOLOv8", "PyTorch", "OpenCV", "Technical Patterns"]
       },
       {
         featured: false,
@@ -183,9 +306,7 @@ window.SITE_CONTENT = {
         title: "多资产组合优化与滚动回测研究",
         highlight: "📊 955 交易日 · 5 档成本与协方差收缩对照",
         desc: "使用 Python 搭建 6 资产不做空、满仓及权重上限约束研究流程，对比等权、最小方差与最大夏普策略；实现 126 日滚动估计与月度再平衡，精细处理信号成交时序与持仓漂移，以夏普、最大回撤、VaR/CVaR 和换手率全面评估稳健性。",
-        tags: ["Mean-Variance", "Covariance Shrinkage", "VaR/CVaR", "Python"],
-        linkUrl: "",
-        linkLabel: ""
+        tags: ["Mean-Variance", "Covariance Shrinkage", "VaR/CVaR", "Python"]
       }
     ],
     internships: [
@@ -232,7 +353,9 @@ window.SITE_CONTENT = {
         period: "2025.09 – 2027.03（预计）",
         degree: "计算机及数学科学学院 · 应用数学系 · 量化金融与金融科技（全日制硕士）",
         badges: ["GPA 4.0 / 4.3", "年级 TOP 5%", "优秀授课型研究生奖学金"],
-        detail: "核心方向：衍生品定价、投资组合管理、算法交易、固定收益与信用风险、时间序列分析与机器学习/深度学习金融建模。"
+        detail: "核心课程：衍生品定价、投资组合管理、算法交易、固定收益与信用风险、时间序列分析与机器学习/深度学习金融建模。",
+        proofId: "polyuOffer",
+        proofLabel: "录取通知书"
       },
       {
         logo: "assets/images/logo-jxnu.png",
@@ -240,24 +363,95 @@ window.SITE_CONTENT = {
         school: "江西师范大学 (Jiangxi Normal University)",
         period: "2021.09 – 2025.06",
         degree: "财政金融学院 · 国际会计学 (ISEC) · 管理学学士（全日制）",
-        badges: ["GPA 3.65 / 4.0", "年级 TOP 20%", "荣誉学士学位", "优秀毕业生 & 优秀论文"],
-        detail: "本科毕业论文：《“双碳”背景下社会责任履行对企业绿色创新的影响研究——来自重污染行业 A 股上市公司的经验证据》。"
+        badges: ["GPA 3.65 / 4.0", "年级 TOP 10%", "荣誉学士学位", "优秀毕业生 & 优秀论文"],
+        detail: "本科毕业论文：《“双碳”背景下社会责任履行对企业绿色创新的影响研究——来自重污染行业 A 股上市公司的经验证据》。",
+        proofId: "jxnuHonors",
+        proofLabel: "荣誉学位证"
+      },
+      {
+        logo: "assets/images/logo-cambridge.png",
+        logoAlt: "剑桥暑期夏校徽章",
+        school: "剑桥大学跨学科暑期学校 (Murray Edwards College, Cambridge)",
+        period: "2024.08",
+        degree: "商业、经济与管理方向 · 暑期学术交流项目（全英文授课）",
+        badges: ["总评 A- (83 / 4.50 · Excellent)", "优秀个人推荐信", "优秀小组冠军推荐信"],
+        detail: "修读金融经济学与博弈论等剑桥学者专题课程，并在结业商业案例（Tesla 锂矿业务评估）汇报中作为获胜团队核心成员获得剑桥大学西德尼·苏塞克斯学院 Dr. Charles Roddie 签发的两封推荐信。",
+        proofId: "cambridge",
+        proofLabel: "证书与推荐信"
       }
     ],
     honors: [
-      { date: "2026.09", text: "<strong>香港理工大学应用数学系优秀授课型研究生奖学金</strong>（成绩排名前 5 名）", level: "校级" },
-      { date: "2026.09", text: "<strong>第五届中国研究生金融科技创新大赛 全国三等奖</strong>（商品期权风险监控与预警）", level: "国家级" },
-      { date: "2026.07", text: "<strong>达内全国项目峰会 第二名</strong>（金融研究 AI 工作流项目）", level: "全国赛" },
-      { date: "2025.06", text: "<strong>江西师范大学 荣誉学士学位、优秀毕业生、优秀毕业论文</strong>", level: "校级" },
-      { date: "2025.05", text: "<strong>江西师范大学 大四一等奖学金</strong>", level: "校级" },
-      { date: "2024.07", text: "<strong>2024 年全国企业竞争模拟大赛 全国一等奖</strong>（团队核心决策）", level: "国家级" },
-      { date: "2024.05", text: "<strong>江西师范大学 大三一等奖学金</strong>", level: "校级" },
-      { date: "2024.05", text: "<strong>第九届“东方财富杯”全国大学生金融挑战赛 省赛一等奖</strong>", level: "省级" }
+      {
+        date: "2026.10",
+        text: "<strong>第五届中国研究生金融科技创新大赛 全国三等奖</strong>（商品期权风险监控与预警）",
+        level: "国家级"
+      },
+      {
+        date: "2026.09",
+        text: "<strong>香港理工大学应用数学系优秀授课型研究生奖学金</strong>",
+        level: "校级"
+      },
+      {
+        date: "2026.07",
+        text: "<strong>AIDTN2605 全国项目峰会 第二名</strong>（金融研究 AI 工作流项目）",
+        level: "全国赛",
+        proofId: "tarena2026",
+        proofLabel: "查看证明"
+      },
+      {
+        date: "2025.06",
+        text: "<strong>江西师范大学 荣誉学士学位、优秀毕业生、优秀毕业论文</strong>",
+        level: "校级",
+        proofId: "jxnuHonors",
+        proofLabel: "查看证明"
+      },
+      {
+        date: "2025.05",
+        text: "<strong>江西师范大学 大四一等奖学金</strong>",
+        level: "校级"
+      },
+      {
+        date: "2024.08",
+        text: "<strong>剑桥大学跨学科暑期学校 优秀个人 &amp; 优秀小组</strong>（总评 A-，获剑桥教授双封推荐信）",
+        level: "国际交流",
+        proofId: "cambridge",
+        proofLabel: "证书与推荐信"
+      },
+      {
+        date: "2024.06",
+        text: "<strong>2024 年全国企业竞争模拟大赛 全国一等奖</strong>（数智沙盘赛道）",
+        level: "国家级",
+        proofId: "enterprise2024",
+        proofLabel: "查看证明"
+      },
+      {
+        date: "2024.05",
+        text: "<strong>江西师范大学 大三一等奖学金</strong>",
+        level: "校级"
+      },
+      {
+        date: "2024.05",
+        text: "<strong>第九届“东方财富杯”全国大学生金融挑战赛 省赛一等奖</strong>",
+        level: "省级",
+        proofId: "eastmoney2024",
+        proofLabel: "查看证明"
+      }
     ],
     skills: [
-      { label: "编程与量化建模", value: "Python（熟练）、SQL、Excel、因子构建、防前视偏差回测、机器学习与深度学习" },
-      { label: "AI 与工程工具", value: "LLM Multi-Agent 架构设计、工作流编排、MCP 工具集成、Codex / Antigravity 协作开发" },
-      { label: "语言能力", value: "中文（母语）、英语（<strong>雅思 IELTS 7.0</strong>，具备良好的英文学术阅读与工作交流能力）" }
+      {
+        label: "编程与量化建模",
+        value: "Python（熟练）、SQL、Excel、因子构建、策略回测、机器学习与深度学习金融建模"
+      },
+      {
+        label: "AI 工具与工作流",
+        value: "AI 工作流编排（百度千帆、MCP 工具调用）、日常使用 Codex / Antigravity 等 AI 工具协作开发与投研辅助"
+      },
+      {
+        label: "语言能力",
+        value: "中文（母语）、英语（<strong>雅思 IELTS 7.0</strong>，听力 8.5 / 口语 7.0，CEFR C1，可熟练开展英文文献阅读与工作交流）",
+        proofId: "ielts",
+        proofLabel: "雅思成绩单"
+      }
     ]
   },
 
@@ -267,11 +461,13 @@ window.SITE_CONTENT = {
       title: "Jiahao Xu (徐嘉皓) - Academic Homepage",
       brand: "Jiahao Xu",
       copiedEmail: "Email copied: 13044955627@163.com",
-      copiedBib: "BibTeX copied to clipboard",
-      bibBtn: "BIB",
-      bibCopied: "Copied",
-      bibHeader: "BibTeX Citation",
       paperBtn: "Paper (DOI)",
+      viewProof: "View Proof",
+      viewCert: "Certificate",
+      viewDocs: "Certs & References",
+      proofHint: "Items marked with a proof pill highlight on hover—click to preview or open in a new tab",
+      modalOpenNewTab: "Open in New Tab",
+      modalRedacted: "Privacy Redacted",
       footerLeft: "© 2026 Jiahao Xu (徐嘉皓)",
       footerRight: "Hosted on GitHub Pages · Bilingual Academic Homepage"
     },
@@ -289,7 +485,6 @@ window.SITE_CONTENT = {
       subname: "徐嘉皓",
       bio: "MSc Student in Quantitative Finance & FinTech, PolyU",
       location: "Hong Kong · Shenzhen",
-      affiliation: "Dept. of Applied Mathematics",
       emailLabel: "13044955627@163.com",
       emailTitle: "Click to copy email",
       platformLabel: "QuantWork Platform"
@@ -305,34 +500,48 @@ window.SITE_CONTENT = {
     },
     aboutParagraphs: [
       `My name is <strong>Jiahao Xu (徐嘉皓)</strong>. I am currently pursuing an MSc degree in <strong>Quantitative Finance &amp; FinTech</strong> in the Department of Applied Mathematics at <a class="org-chip org-chip--polyu" href="https://www.polyu.edu.hk/ama/" target="_blank" rel="noopener noreferrer"><img class="org-chip__logo" src="assets/images/logo-polyu.png" alt="PolyU">The Hong Kong Polytechnic University</a> (expected graduation: March 2027; GPA <strong>4.0/4.3</strong>, <strong>Top 5%</strong>).`,
-      `Previously, I received my B.Mgt. in International Accounting (ISEC) from the School of Finance at <a class="org-chip org-chip--jxnu" href="https://www.jxnu.edu.cn/" target="_blank" rel="noopener noreferrer"><img class="org-chip__logo" src="assets/images/logo-jxnu.png" alt="JXNU">Jiangxi Normal University</a> in 2025 with an <strong>Honors Bachelor's Degree</strong>, Outstanding Graduate, and Outstanding Thesis honors. I also gained industry experience as a Quantitative Research Intern at <strong>Shenzhen Deyuan Investment</strong> and a Macro &amp; Strategy Research Intern at <strong>Northeast Securities</strong>.`,
-      `<strong>Research &amp; Focus:</strong> My work sits at the intersection of <strong>Quantitative Research &amp; Factor Modeling</strong>, <strong>Derivatives Volatility &amp; Risk Control</strong>, and <strong>AI Agents for Financial Research</strong>. Recently, I independently designed, built, and launched <a href="https://quantwork.space" target="_blank" rel="noopener noreferrer"><strong>QuantWork</strong></a>, an end-to-end AI quantitative research platform combining lookahead-free backtesting with source-isolated multi-agent workflows.`,
-      `<strong>Collaboration &amp; Opportunities:</strong> I am always glad to connect on quantitative finance, FinTech engineering, and AI-powered research products. I am open to opportunities in <strong>Shenzhen</strong> across <strong>AI Product, Business Analytics, and Quantitative FinTech</strong>—please feel free to <a href="mailto:13044955627@163.com">contact me via email</a>.`
+      `Previously, I earned my B.Mgt. in International Accounting (ISEC) from the School of Finance at <a class="org-chip org-chip--jxnu" href="https://www.jxnu.edu.cn/" target="_blank" rel="noopener noreferrer"><img class="org-chip__logo" src="assets/images/logo-jxnu.png" alt="JXNU">Jiangxi Normal University</a> in 2025 (<strong>Top 10%</strong>) with an <strong>Honors Bachelor's Degree</strong>, Outstanding Graduate, and Outstanding Thesis honors. In Summer 2024, I attended the Interdisciplinary Summer School at Murray Edwards College, Cambridge, earning both Outstanding Individual and Winning Team recommendation letters. I have also interned at <strong>Shenzhen Deyuan Investment</strong> and <strong>Northeast Securities</strong>.`,
+      `<strong>Research &amp; Practice:</strong> My interests center on <strong>quantitative research &amp; multi-factor modeling</strong>, <strong>derivatives volatility &amp; risk control</strong>, and <strong>AI-assisted research tools</strong>. Recently, I independently built and launched <a href="https://quantwork.space" target="_blank" rel="noopener noreferrer"><strong>QuantWork</strong></a>, a personal quantitative research workbench that integrates market and financial data, strategy backtesting, and AI-assisted research workflows into one streamlined platform.`,
+      `<strong>Collaboration &amp; Opportunities:</strong> Always glad to connect on quantitative finance, financial markets, and data analytics. I am open to opportunities in <strong>Shenzhen</strong> across <strong>quantitative finance</strong>, <strong>securities &amp; brokerage research</strong>, <strong>business &amp; data analytics</strong>, as well as <strong>operations or product</strong> roles—please feel free to <a href="mailto:13044955627@163.com">contact me via email</a>.`
     ],
     news: [
       {
-        date: "2026.09",
-        html: `🏆 Awarded the <strong>PolyU AMA Outstanding Taught Postgraduate Scholarship</strong> (Top 5 students) and <strong>National Third Prize</strong> in the 5th China Graduate FinTech Innovation Competition.`
+        date: "2026.10",
+        html: `🏆 Awarded <strong>National Third Prize</strong> in the 5th China Graduate FinTech Innovation Competition (commodity options risk monitoring prototype).`
       },
       {
         date: "2026.09",
-        html: `💼 Joined <strong>Shenzhen Deyuan Investment</strong> as a Quantitative Research Intern, focusing on CSI 300 futures calendar spreads (IF) and option implied-volatility timing (IO).`
+        html: `💼 Joined <strong>Shenzhen Deyuan Investment</strong> as a Quantitative Research Intern, focusing on CSI 300 futures calendar spreads (IF) and index option volatility timing (IO).`
+      },
+      {
+        date: "2026.09",
+        html: `🎖️ Awarded the <strong>PolyU AMA Outstanding Taught Postgraduate Scholarship</strong>.`
       },
       {
         date: "2026.07",
-        html: `🥈 Won <strong>2nd Place at the Tarena National Project Summit</strong> for my end-to-end Financial Research AI Workflow built on Baidu Qianfan &amp; GF Finance MCP.`
+        html: `🥈 Won <strong>2nd Place at the AIDTN2605 National Project Summit</strong> for my Financial Research AI Workflow (Baidu Qianfan + GF Finance MCP).`,
+        proofId: "tarena2026",
+        proofLabel: "Certificate"
       },
       {
         date: "2026.01",
-        html: `🚀 Independently launched <a href="https://quantwork.space" target="_blank" rel="noopener noreferrer"><strong>QuantWork</strong></a>, a full-stack AI quantitative research workbench featuring lookahead-free backtesting and a Multi-Agent copilot.`
+        html: `🚀 Independently built and launched <a href="https://quantwork.space" target="_blank" rel="noopener noreferrer"><strong>QuantWork</strong></a>, a personal quant workbench combining market data, backtesting, and AI-assisted research.`
       },
       {
         date: "2025.09",
-        html: `🎓 Started my MSc in Quantitative Finance &amp; FinTech at <strong>The Hong Kong Polytechnic University</strong>.`
+        html: `🎓 Started my MSc in Quantitative Finance &amp; FinTech at <strong>The Hong Kong Polytechnic University</strong>.`,
+        proofId: "polyuOffer",
+        proofLabel: "Notice of Offer"
       },
       {
         date: "2025.06",
-        html: `🎓 Graduated from <strong>Jiangxi Normal University</strong> with an Honors Bachelor's Degree and joined <strong>Northeast Securities</strong> (Digital Finance Dept.) as a Macro &amp; Strategy Research Intern.`
+        html: `💼 Joined <strong>Northeast Securities</strong> (Digital Finance Dept.) as a Macro &amp; Strategy Research Intern, maintaining macro datasets and market regime studies.`
+      },
+      {
+        date: "2025.06",
+        html: `🎓 Graduated from <strong>Jiangxi Normal University</strong> with an <strong>Honors Bachelor's Degree</strong>, Outstanding Graduate, and Outstanding Thesis honors.`,
+        proofId: "jxnuHonors",
+        proofLabel: "Honors Degree"
       },
       {
         date: "2025.01",
@@ -340,12 +549,23 @@ window.SITE_CONTENT = {
       },
       {
         date: "2024.08",
-        html: `📄 Published my sole-author paper in <strong>AEDMR 2024</strong> (EI indexed), following our <strong>National First Prize</strong> in the 2024 National Enterprise Competition Simulation.`
+        html: `🏛️ Completed the <strong>Interdisciplinary Summer School at Murray Edwards College, Cambridge</strong> with Grade <strong>A- (Excellent)</strong>, earning both Outstanding Individual and Winning Team recommendation letters.`,
+        proofId: "cambridge",
+        proofLabel: "Certs & References"
+      },
+      {
+        date: "2024.08",
+        html: `📄 Published my sole-author paper in <strong>AEDMR 2024</strong> (EI indexed).`
+      },
+      {
+        date: "2024.06",
+        html: `🏆 Led our team to <strong>National First Prize</strong> in the 2024 National Enterprise Competition Simulation.`,
+        proofId: "enterprise2024",
+        proofLabel: "Certificate"
       }
     ],
     publications: [
       {
-        key: "kang2025ceo",
         badge: "FRL 2025 · SSCI",
         image: "assets/images/paper-frl-2025.svg",
         imageAlt: "Conceptual framework of CEO financial background and corporate financialization",
@@ -354,11 +574,9 @@ window.SITE_CONTENT = {
         venueHtml: `<em>Finance Research Letters</em>, Vol. 71, 106382, Jan 2025`,
         summary: "Using panel data of Chinese A-share listed firms from 2008 to 2022, we apply fixed-effects regression, robustness checks, and heterogeneity analysis to show that CEOs with financial backgrounds significantly increase corporate financialization via managerial overconfidence and alleviated financing constraints—especially in non-SOEs and low-cash-flow firms.",
         doi: "https://doi.org/10.1016/j.frl.2024.106382",
-        roleTag: "SSCI Q1 · 2nd Author",
-        bibtex: `@article{kang2025ceo,\n  title={CEO financial background and corporate financialization},\n  author={Kang, Dan and Xu, Jiahao and Tong, Qiye and Li, Jiayan},\n  journal={Finance Research Letters},\n  volume={71},\n  pages={106382},\n  year={2025},\n  publisher={Elsevier},\n  doi={10.1016/j.frl.2024.106382}\n}`
+        roleTag: "SSCI Q1 · 2nd Author"
       },
       {
-        key: "xu2024esg",
         badge: "AEDMR 2024 · EI",
         image: "assets/images/paper-esg-2024.svg",
         imageAlt: "Threshold effect diagram of corporate digital transformation on ESG performance",
@@ -367,20 +585,19 @@ window.SITE_CONTENT = {
         venueHtml: `<em>Advances in Economic Development and Management Research (AEDMR)</em>, Vol. 3(1), pp. 58–63, Aug 2024`,
         summary: "Examines 24,643 Chinese A-share firm-year observations (2015–2021) by pairing text-mined annual-report digital transformation indices with Huazheng ESG ratings. Multiple regression, quantile regression, and Bootstrap resampling confirm a significant positive impact with a pronounced threshold amplification effect.",
         doi: "https://doi.org/10.61935/aedmr.3.1.2024.p58",
-        roleTag: "EI · Sole Author",
-        bibtex: `@article{xu2024exploring,\n  title={Exploring the Mechanisms of Corporate Digital Transformation's Impact on ESG Performance in the Context of Dual Carbon Goals: Evidence from China},\n  author={Xu, Jiahao},\n  journal={Advances in Economic Development and Management Research},\n  volume={3},\n  number={1},\n  pages={58--63},\n  year={2024},\n  doi={10.61935/aedmr.3.1.2024.p58}\n}`
+        roleTag: "EI · Sole Author"
       }
     ],
     projects: [
       {
         featured: true,
         image: "assets/images/proj-quantwork.svg",
-        category: "AI FINTECH PLATFORM",
+        category: "QUANT WORKBENCH",
         period: "Jan 2026 – Present",
-        title: "QuantWork: AI Quantitative Research Platform",
-        highlight: "🚀 Solo Full-Stack Launch · Product Lead & Developer",
-        desc: "Designed and deployed an end-to-end web quant workbench from scratch. Features three lookahead-free backtest modes (single-factor deciles, multi-factor train/test, signal strategies) enforcing trading suspensions, price limits, and realistic costs, paired with a 5-agent copilot isolating quantitative read-only SQL from web-cited event synthesis.",
-        tags: ["Full-Stack", "Multi-Agent", "Backtest Engine", "Read-Only SQL"],
+        title: "QuantWork: Personal Quantitative Research Platform",
+        highlight: "🚀 Solo Full-Stack Launch · Product & Development",
+        desc: "Independently built and deployed a web-based quantitative research workbench combining market and financial dashboards, custom factor libraries, and three practical backtesting modes (single-factor deciles, multi-factor, and signal strategies) with realistic trading constraints alongside an AI research assistant for data lookup and report drafting.",
+        tags: ["Python", "SQL", "Backtesting", "AI Workflow"],
         linkUrl: "https://quantwork.space",
         linkLabel: "quantwork.space (Beta)"
       },
@@ -392,9 +609,7 @@ window.SITE_CONTENT = {
         title: "Commodity Options Risk Monitoring & Alert Prototype",
         highlight: "🏆 National 3rd Prize · 5th China Graduate FinTech Competition",
         desc: "Built a quantitative risk prototype covering 35 commodity option underlyings on cleaned 15-minute quotes. Constructed total-variance implied volatility surfaces and gridded Greeks surfaces, extracting 12 structural risk signals fed into a percentile-threshold state machine generating traceable Level 0–3 alerts.",
-        tags: ["Python", "IV Surface", "Greeks", "State Machine"],
-        linkUrl: "",
-        linkLabel: ""
+        tags: ["Python", "IV Surface", "Greeks", "Risk Control"]
       },
       {
         featured: false,
@@ -404,21 +619,19 @@ window.SITE_CONTENT = {
         title: "CSI 1000 Multi-Factor Equity Selection Study",
         highlight: "📈 RankICIR 17.07% Ann. Return · 35.52% Cumulative",
         desc: "Constructed a factor library on historical CSI 1000 constituents comparing rolling RankICIR vs. Elastic Net selection (up to 8 factors/year). Under lot-size, commission, stamp duty, slippage, and ST filters (2024.11–2026.11, 50 stocks, 20-day rebalance): RankICIR achieved 16.64% MDD; Elastic Net achieved 11.58% ann. return with 13.97% MDD.",
-        tags: ["Multi-Factor", "RankICIR", "Elastic Net", "A-Share"],
-        linkUrl: "",
-        linkLabel: ""
+        tags: ["Multi-Factor", "RankICIR", "Elastic Net", "A-Share"]
       },
       {
         featured: false,
         image: "assets/images/proj-ai-workflow.svg",
-        category: "LLM AGENT WORKFLOW",
+        category: "AI WORKFLOW · MCP",
         period: "Jun – Jul 2026",
         title: "Financial Research AI Workflow (Qianfan + MCP)",
-        highlight: "🥈 2nd Place · Tarena National Project Summit",
-        desc: "Independently architected an automated financial research workflow on Baidu Qianfan with intent classification and conditional branching, integrating Baidu Search and GF Securities Finance MCP to connect natural-language queries, live market tool calls, and structured research report synthesis.",
+        highlight: "🥈 2nd Place · AIDTN2605 National Project Summit",
+        desc: "Independently built an automated financial research workflow on Baidu Qianfan with intent classification and conditional branching, integrating Baidu Search and GF Securities Finance MCP to connect natural-language queries, live market tool calls, and structured research report generation.",
         tags: ["Baidu Qianfan", "MCP", "Intent Routing", "Report Gen"],
-        linkUrl: "",
-        linkLabel: ""
+        proofId: "tarena2026",
+        proofLabel: "View Certificate"
       },
       {
         featured: false,
@@ -428,9 +641,7 @@ window.SITE_CONTENT = {
         title: "YOLOv8 Stock Chart Pattern Detection System",
         highlight: "🎯 6 Classical Chart Patterns · Image & Video Pipeline",
         desc: "Deployed and evaluated a pretrained YOLOv8 chart detector locating six technical formations (Head & Shoulders Top/Bottom, Double Top/Bottom, Triangles) across candlestick screenshots and video streams, benchmarking precision/recall boundaries across chart styles, zoom levels, confidence, and IoU thresholds.",
-        tags: ["YOLOv8", "PyTorch", "OpenCV", "Technical Patterns"],
-        linkUrl: "",
-        linkLabel: ""
+        tags: ["YOLOv8", "PyTorch", "OpenCV", "Technical Patterns"]
       },
       {
         featured: false,
@@ -440,9 +651,7 @@ window.SITE_CONTENT = {
         title: "Multi-Asset Portfolio Optimization & Rolling Backtest",
         highlight: "📊 955 Trading Days · 5 Cost Tiers & Shrinkage Study",
         desc: "Implemented a 6-asset long-only, weight-capped Python research pipeline comparing Equal-Weight, Min-Variance, and Max-Sharpe strategies with 126-day rolling estimation and monthly rebalancing. Evaluated stability and implementation drag via Sharpe, MDD, VaR/CVaR, turnover, and covariance shrinkage.",
-        tags: ["Mean-Variance", "Covariance Shrinkage", "VaR/CVaR", "Python"],
-        linkUrl: "",
-        linkLabel: ""
+        tags: ["Mean-Variance", "Covariance Shrinkage", "VaR/CVaR", "Python"]
       }
     ],
     internships: [
@@ -489,7 +698,9 @@ window.SITE_CONTENT = {
         period: "Sep 2025 – Mar 2027 (Expected)",
         degree: "MSc in Quantitative Finance & FinTech · Department of Applied Mathematics (Full-time)",
         badges: ["GPA 4.0 / 4.3", "Top 5%", "AMA Outstanding Postgraduate Scholarship"],
-        detail: "Core coursework: Derivatives Pricing, Portfolio Management, Algorithmic Trading, Fixed Income & Credit Risk, Time Series Analysis, and Machine Learning / Deep Learning for Finance."
+        detail: "Core coursework: Derivatives Pricing, Portfolio Management, Algorithmic Trading, Fixed Income & Credit Risk, Time Series Analysis, and Machine Learning / Deep Learning for Finance.",
+        proofId: "polyuOffer",
+        proofLabel: "Notice of Offer"
       },
       {
         logo: "assets/images/logo-jxnu.png",
@@ -497,24 +708,95 @@ window.SITE_CONTENT = {
         school: "Jiangxi Normal University",
         period: "Sep 2021 – Jun 2025",
         degree: "B.Mgt. in International Accounting (ISEC) · School of Finance (Full-time)",
-        badges: ["GPA 3.65 / 4.0", "Top 20%", "Honors Bachelor's Degree", "Outstanding Graduate & Thesis"],
-        detail: "Undergraduate Thesis: Impact of Corporate Social Responsibility on Green Innovation under Dual Carbon Goals — Empirical Evidence from Heavily Polluting A-Share Firms."
+        badges: ["GPA 3.65 / 4.0", "Top 10%", "Honors Bachelor's Degree", "Outstanding Graduate & Thesis"],
+        detail: "Undergraduate Thesis: Impact of Corporate Social Responsibility on Green Innovation under Dual Carbon Goals — Empirical Evidence from Heavily Polluting A-Share Firms.",
+        proofId: "jxnuHonors",
+        proofLabel: "Honors Degree"
+      },
+      {
+        logo: "assets/images/logo-cambridge.png",
+        logoAlt: "Cambridge Summer School Emblem",
+        school: "Interdisciplinary Summer School · Murray Edwards College, Cambridge",
+        period: "Aug 2024",
+        degree: "Business, Economics and Management Track · Summer Academic Programme",
+        badges: ["Grade A- (83 / 4.50 · Excellent)", "Outstanding Individual Ref.", "Winning Team Ref."],
+        detail: "Completed Cambridge seminars in Financial Economics and Game Theory; contributed to the winning final project presentation (Tesla Lithium Mining Analysis) and received two recommendation letters from Dr. Charles Roddie (Sidney Sussex College, University of Cambridge).",
+        proofId: "cambridge",
+        proofLabel: "Certs & References"
       }
     ],
     honors: [
-      { date: "2026.09", text: "<strong>Outstanding Taught Postgraduate Scholarship</strong>, Dept. of Applied Mathematics, PolyU (Top 5)", level: "University" },
-      { date: "2026.09", text: "<strong>National Third Prize</strong>, 5th China Graduate FinTech Innovation Competition", level: "National" },
-      { date: "2026.07", text: "<strong>Second Place</strong>, Tarena National Project Summit (Financial Research AI Workflow)", level: "National" },
-      { date: "2025.06", text: "<strong>Honors Bachelor's Degree, Outstanding Graduate &amp; Outstanding Thesis</strong>, JXNU", level: "University" },
-      { date: "2025.05", text: "<strong>First-Class Academic Scholarship (Senior Year)</strong>, Jiangxi Normal University", level: "University" },
-      { date: "2024.07", text: "<strong>National First Prize</strong>, 2024 National Enterprise Competition Simulation", level: "National" },
-      { date: "2024.05", text: "<strong>First-Class Academic Scholarship (Junior Year)</strong>, Jiangxi Normal University", level: "University" },
-      { date: "2024.05", text: "<strong>Provincial First Prize</strong>, 9th EastMoney Cup National College Financial Challenge", level: "Provincial" }
+      {
+        date: "2026.10",
+        text: "<strong>National Third Prize</strong>, 5th China Graduate FinTech Innovation Competition",
+        level: "National"
+      },
+      {
+        date: "2026.09",
+        text: "<strong>Outstanding Taught Postgraduate Scholarship</strong>, Dept. of Applied Mathematics, PolyU",
+        level: "University"
+      },
+      {
+        date: "2026.07",
+        text: "<strong>Second Place</strong>, AIDTN2605 National Project Summit (Financial Research AI Workflow)",
+        level: "National",
+        proofId: "tarena2026",
+        proofLabel: "View Proof"
+      },
+      {
+        date: "2025.06",
+        text: "<strong>Honors Bachelor's Degree, Outstanding Graduate &amp; Outstanding Thesis</strong>, JXNU",
+        level: "University",
+        proofId: "jxnuHonors",
+        proofLabel: "View Proof"
+      },
+      {
+        date: "2025.05",
+        text: "<strong>First-Class Academic Scholarship (Senior Year)</strong>, Jiangxi Normal University",
+        level: "University"
+      },
+      {
+        date: "2024.08",
+        text: "<strong>Outstanding Individual &amp; Winning Team</strong>, Cambridge Interdisciplinary Summer School (Grade A-, 2 Reference Letters)",
+        level: "International",
+        proofId: "cambridge",
+        proofLabel: "Certs & References"
+      },
+      {
+        date: "2024.06",
+        text: "<strong>National First Prize</strong>, 2024 National Enterprise Competition Simulation",
+        level: "National",
+        proofId: "enterprise2024",
+        proofLabel: "View Proof"
+      },
+      {
+        date: "2024.05",
+        text: "<strong>First-Class Academic Scholarship (Junior Year)</strong>, Jiangxi Normal University",
+        level: "University"
+      },
+      {
+        date: "2024.05",
+        text: "<strong>Provincial First Prize</strong>, 9th EastMoney Cup National College Financial Challenge",
+        level: "Provincial",
+        proofId: "eastmoney2024",
+        proofLabel: "View Proof"
+      }
     ],
     skills: [
-      { label: "Quant & Data", value: "Python (Proficient), SQL, Excel, Factor Modeling, Lookahead-Free Backtesting, Machine Learning & Deep Learning" },
-      { label: "AI Engineering", value: "LLM Multi-Agent Architectures, Workflow Orchestration, MCP Tool Integration, Codex / Antigravity" },
-      { label: "Languages", value: "Chinese (Native), English (<strong>IELTS 7.0</strong>, fluent academic reading & professional communication)" }
+      {
+        label: "Quant & Data",
+        value: "Python (Proficient), SQL, Excel, Factor Modeling, Strategy Backtesting, Machine Learning & Deep Learning"
+      },
+      {
+        label: "AI Tools & Workflows",
+        value: "AI Workflow Orchestration (Baidu Qianfan, MCP Tool Calls), AI-assisted development & research tooling (Codex, Antigravity)"
+      },
+      {
+        label: "Languages",
+        value: "Chinese (Native), English (<strong>IELTS 7.0</strong>, L 8.5 / S 7.0, CEFR C1, fluent academic reading & professional communication)",
+        proofId: "ielts",
+        proofLabel: "IELTS Report"
+      }
     ]
   }
 };
