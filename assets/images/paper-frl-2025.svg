@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 320" fill="none">
+  <defs>
+    <linearGradient id="bg1" x1="0" y1="0" x2="560" y2="320" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#f7faff"/>
+      <stop offset="100%" stop-color="#edf3fb"/>
+    </linearGradient>
+    <marker id="arr1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#224b8d"/>
+    </marker>
+    <marker id="arr1m" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#5c7aa8"/>
+    </marker>
+  </defs>
+  <rect width="560" height="320" rx="10" fill="url(#bg1)"/>
+  <g opacity="0.35" stroke="#d5e1f2" stroke-width="1">
+    <line x1="28" y1="68" x2="532" y2="68"/>
+    <line x1="28" y1="274" x2="532" y2="274"/>
+  </g>
+  <text x="530" y="49" text-anchor="end" font-family="'Trebuchet MS', Helvetica, sans-serif" font-size="12" font-weight="700" fill="#224b8d" letter-spacing="0.4">A-SHARE PANEL · 2008–2022</text>
+
+  <!-- Left Node: CEO Financial Background -->
+  <rect x="28" y="128" width="134" height="74" rx="8" fill="#ffffff" stroke="#224b8d" stroke-width="1.8"/>
+  <rect x="28" y="128" width="134" height="22" rx="8" fill="#224b8d"/>
+  <rect x="28" y="142" width="134" height="8" fill="#224b8d"/>
+  <text x="95" y="143" text-anchor="middle" font-family="'Trebuchet MS', Helvetica, sans-serif" font-size="10.5" font-weight="700" fill="#ffffff">INDEPENDENT (X)</text>
+  <text x="95" y="170" text-anchor="middle" font-family="'Trebuchet MS', Helvetica, sans-serif" font-size="12.5" font-weight="700" fill="#1f2937">CEO Financial</text>
+  <text x="95" y="187" text-anchor="middle" font-family="'Trebuchet MS', Helvetica, sans-serif" font-size="12.5" font-weight="700" fill="#1f2937">Background</text>
+
+  <!-- Middle Mediators -->
+  <rect x="210" y="88" width="144" height="58" rx="8" fill="#ffffff" stroke="#5c7aa8" stroke-width="1.4"/>
+  <text x="282" y="109" text-anchor="middle" font-family="'Trebuchet MS', Helvetica, sans-serif" font-size="10" font-weight="700" fill="#5c7aa8">CHANNEL 1 (+)</text>
+  <text x="282" y="126" text-anchor="middle" font-family="'Trebuchet MS', Helvetica, sans-serif" font-size="11.5" font-weight="700" fill="#334155">Managerial</text>
+  <text x="282" y="140" text-anchor="middle" font-family="'Trebuchet MS', Helvetica, sans-serif" font-size="11.5" font-weight="700" fill="#334155">Overconfidence</text>
+
+  <rect x="210" y="176" width="144" height="58" rx="8" fill="#ffffff" stroke="#5c7aa8" stroke-width="1.4"/>
+  <text x="282" y="197" text-anchor="middle" font-family="'Trebuchet MS', Helvetica, sans-serif" font-size="10" font-weight="700" fill="#5c7aa8">CHANNEL 2 (-)</text>
+  <text x="282" y="214" text-anchor="middle" font-family="'Trebuchet MS', Helvetica, sans-serif" font-size="11.5" font-weight="700" fill="#334155">Financing</text>
+  <text x="282" y="228" text-anchor="middle" font-family="'Trebuchet MS', Helvetica, sans-serif" font-size="11.5" font-weight="700" fill="#334155">Constraints</text>
+
+  <!-- Right Node: Corporate Financialization -->
+  <rect x="400" y="128" width="132" height="74" rx="8" fill="#ffffff" stroke="#1e40af" stroke-width="1.8"/>
+  <rect x="400" y="128" width="132" height="22" rx="8" fill="#1e40af"/>
+  <rect x="400" y="142" width="132" height="8" fill="#1e40af"/>
+  <text x="466" y="143" text-anchor="middle" font-family="'Trebuchet MS', Helvetica, sans-serif" font-size="10.5" font-weight="700" fill="#ffffff">OUTCOME (Y)</text>
+  <text x="466" y="170" text-anchor="middle" font-family="'Trebuchet MS', Helvetica, sans-serif" font-size="12.5" font-weight="700" fill="#1f2937">Corporate</text>
+  <text x="466" y="187" text-anchor="middle" font-family="'Trebuchet MS', Helvetica, sans-serif" font-size="12.5" font-weight="700" fill="#1f2937">Financialization</text>
+
+  <!-- Arrows -->
+  <path d="M 162 152 C 184 152 184 117 206 117" stroke="#5c7aa8" stroke-width="1.6" marker-end="url(#arr1m)"/>
+  <path d="M 162 178 C 184 178 184 205 206 205" stroke="#5c7aa8" stroke-width="1.6" marker-end="url(#arr1m)"/>
+  <path d="M 354 117 C 376 117 376 152 396 152" stroke="#5c7aa8" stroke-width="1.6" marker-end="url(#arr1m)"/>
+  <path d="M 354 205 C 376 205 376 178 396 178" stroke="#5c7aa8" stroke-width="1.6" marker-end="url(#arr1m)"/>
+  <line x1="162" y1="165" x2="396" y2="165" stroke="#224b8d" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#arr1)"/>
+
+  <!-- Bottom Heterogeneity Pills -->
+  <rect x="78" y="250" width="184" height="26" rx="13" fill="#fff7e6" stroke="#f0d29c" stroke-width="1"/>
+  <text x="170" y="267" text-anchor="middle" font-family="'Trebuchet MS', Helvetica, sans-serif" font-size="11" font-weight="700" fill="#8a5b12">Stronger in Non-SOEs</text>
+  <rect x="282" y="250" width="204" height="26" rx="13" fill="#fff7e6" stroke="#f0d29c" stroke-width="1"/>
+  <text x="384" y="267" text-anchor="middle" font-family="'Trebuchet MS', Helvetica, sans-serif" font-size="11" font-weight="700" fill="#8a5b12">Stronger in Low-Cash-Flow Firms</text>
+
+  <text x="280" y="298" text-anchor="middle" font-family="Menlo, Consolas, monospace" font-size="10.5" fill="#64748b">Fixed Effects · Robustness · Mediating Mechanism · Finance Research Letters (Vol. 71)</text>
+</svg>
