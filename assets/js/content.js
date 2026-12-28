@@ -196,7 +196,7 @@ window.SITE_CONTENT = {
     projects: [
       {
         featured: true,
-        image: "assets/images/proj-quantwork.svg",
+        image: "assets/images/proj-quantwork.jpg",
         category: "QUANT WORKBENCH",
         period: "2026.01 – 至今",
         title: "QuantWork 个人量化投研平台",
@@ -528,7 +528,7 @@ window.SITE_CONTENT = {
     projects: [
       {
         featured: true,
-        image: "assets/images/proj-quantwork.svg",
+        image: "assets/images/proj-quantwork.jpg",
         category: "QUANT WORKBENCH",
         period: "Jan 2026 – Present",
         title: "QuantWork: Personal Quantitative Research Platform",
