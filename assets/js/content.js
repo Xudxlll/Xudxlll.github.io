@@ -3,6 +3,9 @@
    Edit this file to update any text or proof links on the homepage.
    ========================================================================== */
 
+const POLYU_FINTECH_NEWS_URL =
+  "https://www.polyu.edu.hk/ama/news-and-events/news/2026/20261126_msc-students-won-3rd-prize-in-china-fintech-competition/";
+
 window.PROOF_GALLERIES = {
   cambridge: {
     redacted: false,
@@ -30,9 +33,9 @@ window.PROOF_GALLERIES = {
     ]
   },
   polyuOffer: {
-    redacted: true,
+    redacted: false,
     title: {
-      zh: "香港理工大学 · 录取通知书（脱敏版）",
+      zh: "香港理工大学 · 录取通知书 (Notice of Offer)",
       en: "The Hong Kong Polytechnic University · Notice of Offer"
     },
     items: [
@@ -42,16 +45,43 @@ window.PROOF_GALLERIES = {
       }
     ]
   },
-  jxnuHonors: {
-    redacted: true,
+  jxnuDocs: {
+    redacted: false,
     title: {
-      zh: "江西师范大学 · 荣誉学士学位证书（脱敏版）",
+      zh: "江西师范大学 · 学历、学位与学籍证明",
+      en: "Jiangxi Normal University · Degree & Verification Certificates"
+    },
+    itemsByLang: {
+      zh: [
+        { src: "assets/proofs/proof-jxnu-diploma.jpg", label: "毕业证书" },
+        { src: "assets/proofs/proof-jxnu-honors.jpg", label: "荣誉学士学位证" },
+        { src: "assets/proofs/proof-jxnu-edu-zh.jpg", label: "学历电子注册备案表" },
+        { src: "assets/proofs/proof-jxnu-deg-zh.jpg", label: "学位在线验证报告" },
+        { src: "assets/proofs/proof-jxnu-roll-zh.jpg", label: "学籍在线验证报告" }
+      ],
+      en: [
+        { src: "assets/proofs/proof-jxnu-edu-en.jpg", label: "Qualification Verification (EN)" },
+        { src: "assets/proofs/proof-jxnu-deg-en.jpg", label: "Degree Verification (EN)" },
+        { src: "assets/proofs/proof-jxnu-diploma.jpg", label: "Graduation Certificate" },
+        { src: "assets/proofs/proof-jxnu-honors.jpg", label: "Honors Bachelor's Degree" },
+        { src: "assets/proofs/proof-jxnu-roll-zh.jpg", label: "Enrollment Verification" }
+      ]
+    }
+  },
+  jxnuHonors: {
+    redacted: false,
+    title: {
+      zh: "江西师范大学 · 荣誉学士学位证书",
       en: "Jiangxi Normal University · Honors Bachelor's Degree"
     },
     items: [
       {
         src: "assets/proofs/proof-jxnu-honors.jpg",
-        label: { zh: "荣誉学士学位证书", en: "Honors Degree" }
+        label: { zh: "荣誉学士学位证", en: "Honors Degree" }
+      },
+      {
+        src: "assets/proofs/proof-jxnu-diploma.jpg",
+        label: { zh: "毕业证书", en: "Graduation Certificate" }
       }
     ]
   },
@@ -97,7 +127,7 @@ window.PROOF_GALLERIES = {
   ielts: {
     redacted: true,
     title: {
-      zh: "雅思学术类成绩单 · 总分 7.0（脱敏版）",
+      zh: "雅思学术类成绩单 · 总分 7.0",
       en: "IELTS Academic Test Report Form · Overall 7.0"
     },
     items: [
@@ -117,12 +147,12 @@ window.SITE_CONTENT = {
       brand: "徐嘉皓",
       copiedEmail: "已复制邮箱：13044955627@163.com",
       paperBtn: "论文原文 (DOI)",
+      pdfBtn: "查看 PDF",
       viewProof: "查看证明",
       viewCert: "查看证书",
-      viewDocs: "证书与推荐信",
-      proofHint: "带「查看证明」标签的条目可悬停点击预览，并支持新标签页打开",
+      proofHint: "蓝色下划线文字与标签均可直接点击跳转或预览证明材料",
       modalOpenNewTab: "新标签页打开",
-      modalRedacted: "已做隐私脱敏",
+      modalRedacted: "仅证件号后四位脱敏",
       footerLeft: "© 2026 徐嘉皓 (Jiahao Xu)",
       footerRight: "托管于 GitHub Pages · 中英双语学术主页"
     },
@@ -162,7 +192,9 @@ window.SITE_CONTENT = {
     news: [
       {
         date: "2026.10",
-        html: `🏆 获<strong>第五届中国研究生金融科技创新大赛全国三等奖</strong>（商品期权风险监控与预警原型）。`
+        html: `🏆 获<a href="${POLYU_FINTECH_NEWS_URL}" target="_blank" rel="noopener noreferrer"><strong>第五届中国研究生金融科技创新大赛全国三等奖</strong></a>（商品期权风险监控与预警原型，获港理工应用数学系官网报道）。`,
+        extUrl: POLYU_FINTECH_NEWS_URL,
+        extLabel: "港理工官网新闻"
       },
       {
         date: "2026.09",
@@ -195,12 +227,15 @@ window.SITE_CONTENT = {
       {
         date: "2025.06",
         html: `🎓 毕业于<strong>江西师范大学</strong>，获<strong>荣誉学士学位</strong>、优秀毕业生及优秀毕业论文。`,
-        proofId: "jxnuHonors",
-        proofLabel: "荣誉学位证"
+        proofId: "jxnuDocs",
+        proofLabel: "学历与学位证明"
       },
       {
         date: "2025.01",
-        html: `📄 合作论文 <em>CEO financial background and corporate financialization</em> 正式发表于 <strong>Finance Research Letters</strong>（SSCI 二区 / Q1）。`
+        html: `📄 合作论文 <a href="https://doi.org/10.1016/j.frl.2024.106382" target="_blank" rel="noopener noreferrer"><em>CEO financial background and corporate financialization</em></a> 正式发表于 <strong>Finance Research Letters</strong>（SSCI 二区 / Q1）。`,
+        extUrl: "assets/papers/kang2025-ceo-financialization.pdf",
+        extLabel: "查看 PDF",
+        extIsPdf: true
       },
       {
         date: "2024.08",
@@ -210,7 +245,10 @@ window.SITE_CONTENT = {
       },
       {
         date: "2024.08",
-        html: `📄 独立一作论文发表于 <strong>AEDMR 2024</strong>（EI 检索）。`
+        html: `📄 独立一作论文发表于 <a href="https://doi.org/10.61935/aedmr.3.1.2024.p58" target="_blank" rel="noopener noreferrer"><strong>AEDMR 2024</strong></a>（EI 检索）。`,
+        extUrl: "assets/papers/xu2024-digital-transformation-esg.pdf",
+        extLabel: "查看 PDF",
+        extIsPdf: true
       },
       {
         date: "2024.06",
@@ -229,6 +267,7 @@ window.SITE_CONTENT = {
         venueHtml: `<em>Finance Research Letters</em>, Vol. 71, 106382, Jan 2025`,
         summary: "基于 2008–2022 年中国 A 股上市公司面板数据，采用固定效应回归、稳健性与异质性检验，实证揭示具有金融背景的 CEO 通过提升管理者过度自信与缓解企业融资约束显著促进企业金融化，且该效应在非国有企业和低现金流企业中更为突出。",
         doi: "https://doi.org/10.1016/j.frl.2024.106382",
+        pdfUrl: "assets/papers/kang2025-ceo-financialization.pdf",
         roleTag: "SSCI Q1 · 二作"
       },
       {
@@ -240,6 +279,7 @@ window.SITE_CONTENT = {
         venueHtml: `<em>Advances in Economic Development and Management Research (AEDMR)</em>, Vol. 3(1), pp. 58–63, Aug 2024`,
         summary: "基于 2015–2021 年 24,643 个中国 A 股样本，结合年报文本数字化指标、华证 ESG 评级与财务治理变量，通过多元回归、分位数回归、Bootstrap 重抽样与共线性诊断，证实企业数字化转型对 ESG 表现存在显著正向促进与门槛放大效应。",
         doi: "https://doi.org/10.61935/aedmr.3.1.2024.p58",
+        pdfUrl: "assets/papers/xu2024-digital-transformation-esg.pdf",
         roleTag: "EI · 独立一作"
       }
     ],
@@ -264,7 +304,9 @@ window.SITE_CONTENT = {
         title: "商品期权风险监控与预警原型",
         highlight: "🏆 第五届中国研究生金融科技创新大赛 全国三等奖",
         desc: "面向期货公司商品期权风控场景，开发覆盖 35 个商品品种的量化监控原型。清洗 15 分钟频报价，基于总方差框架拟合隐含波动率曲面与网格化 Greeks 风险曲面，提取期限结构、报价约束与 Greeks 集中度等 12 项证据，结合分位阈值与状态机输出 0–3 级可追溯预警。",
-        tags: ["Python", "IV Surface", "Greeks", "Risk Control"]
+        tags: ["Python", "IV Surface", "Greeks", "Risk Control"],
+        linkUrl: POLYU_FINTECH_NEWS_URL,
+        linkLabel: "港理工官网报道"
       },
       {
         featured: false,
@@ -365,8 +407,10 @@ window.SITE_CONTENT = {
         degree: "财政金融学院 · 国际会计学 (ISEC) · 管理学学士（全日制）",
         badges: ["GPA 3.65 / 4.0", "年级 TOP 10%", "荣誉学士学位", "优秀毕业生 & 优秀论文"],
         detail: "本科毕业论文：《“双碳”背景下社会责任履行对企业绿色创新的影响研究——来自重污染行业 A 股上市公司的经验证据》。",
-        proofId: "jxnuHonors",
-        proofLabel: "荣誉学位证"
+        proofId: "jxnuDocs",
+        proofLabel: "学历/学位/学籍证明 (5份)",
+        extraPdfUrl: "assets/proofs/jxnu-transcript-zh.pdf",
+        extraPdfLabel: "成绩验证报告 PDF"
       },
       {
         logo: "assets/images/logo-cambridge.png",
@@ -377,14 +421,16 @@ window.SITE_CONTENT = {
         badges: ["总评 A- (83 / 4.50 · Excellent)", "优秀个人推荐信", "优秀小组冠军推荐信"],
         detail: "修读金融经济学与博弈论等剑桥学者专题课程，并在结业商业案例（Tesla 锂矿业务评估）汇报中作为获胜团队核心成员获得剑桥大学西德尼·苏塞克斯学院 Dr. Charles Roddie 签发的两封推荐信。",
         proofId: "cambridge",
-        proofLabel: "证书与推荐信"
+        proofLabel: "证书与推荐信 (4份)"
       }
     ],
     honors: [
       {
         date: "2026.10",
-        text: "<strong>第五届中国研究生金融科技创新大赛 全国三等奖</strong>（商品期权风险监控与预警）",
-        level: "国家级"
+        text: `<a href="${POLYU_FINTECH_NEWS_URL}" target="_blank" rel="noopener noreferrer"><strong>第五届中国研究生金融科技创新大赛 全国三等奖</strong></a>（商品期权风险监控与预警）`,
+        level: "国家级",
+        extUrl: POLYU_FINTECH_NEWS_URL,
+        extLabel: "港理工官网新闻"
       },
       {
         date: "2026.09",
@@ -462,12 +508,12 @@ window.SITE_CONTENT = {
       brand: "Jiahao Xu",
       copiedEmail: "Email copied: 13044955627@163.com",
       paperBtn: "Paper (DOI)",
+      pdfBtn: "View PDF",
       viewProof: "View Proof",
       viewCert: "Certificate",
-      viewDocs: "Certs & References",
-      proofHint: "Items marked with a proof pill highlight on hover—click to preview or open in a new tab",
+      proofHint: "Underlined blue links and proof pills can be clicked directly to open or preview",
       modalOpenNewTab: "Open in New Tab",
-      modalRedacted: "Privacy Redacted",
+      modalRedacted: "ID Last 4 Digits Redacted",
       footerLeft: "© 2026 Jiahao Xu (徐嘉皓)",
       footerRight: "Hosted on GitHub Pages · Bilingual Academic Homepage"
     },
@@ -507,7 +553,9 @@ window.SITE_CONTENT = {
     news: [
       {
         date: "2026.10",
-        html: `🏆 Awarded <strong>National Third Prize</strong> in the 5th China Graduate FinTech Innovation Competition (commodity options risk monitoring prototype).`
+        html: `🏆 Awarded <a href="${POLYU_FINTECH_NEWS_URL}" target="_blank" rel="noopener noreferrer"><strong>National Third Prize in the 5th China Graduate FinTech Innovation Competition</strong></a> (featured by PolyU Dept. of Applied Mathematics).`,
+        extUrl: POLYU_FINTECH_NEWS_URL,
+        extLabel: "PolyU AMA News"
       },
       {
         date: "2026.09",
@@ -540,12 +588,15 @@ window.SITE_CONTENT = {
       {
         date: "2025.06",
         html: `🎓 Graduated from <strong>Jiangxi Normal University</strong> with an <strong>Honors Bachelor's Degree</strong>, Outstanding Graduate, and Outstanding Thesis honors.`,
-        proofId: "jxnuHonors",
-        proofLabel: "Honors Degree"
+        proofId: "jxnuDocs",
+        proofLabel: "Degree & Verifications"
       },
       {
         date: "2025.01",
-        html: `📄 Our co-authored paper <em>CEO financial background and corporate financialization</em> was published in <strong>Finance Research Letters</strong> (SSCI Q1).`
+        html: `📄 Our co-authored paper <a href="https://doi.org/10.1016/j.frl.2024.106382" target="_blank" rel="noopener noreferrer"><em>CEO financial background and corporate financialization</em></a> was published in <strong>Finance Research Letters</strong> (SSCI Q1).`,
+        extUrl: "assets/papers/kang2025-ceo-financialization.pdf",
+        extLabel: "View PDF",
+        extIsPdf: true
       },
       {
         date: "2024.08",
@@ -555,7 +606,10 @@ window.SITE_CONTENT = {
       },
       {
         date: "2024.08",
-        html: `📄 Published my sole-author paper in <strong>AEDMR 2024</strong> (EI indexed).`
+        html: `📄 Published my sole-author paper in <a href="https://doi.org/10.61935/aedmr.3.1.2024.p58" target="_blank" rel="noopener noreferrer"><strong>AEDMR 2024</strong></a> (EI indexed).`,
+        extUrl: "assets/papers/xu2024-digital-transformation-esg.pdf",
+        extLabel: "View PDF",
+        extIsPdf: true
       },
       {
         date: "2024.06",
@@ -574,6 +628,7 @@ window.SITE_CONTENT = {
         venueHtml: `<em>Finance Research Letters</em>, Vol. 71, 106382, Jan 2025`,
         summary: "Using panel data of Chinese A-share listed firms from 2008 to 2022, we apply fixed-effects regression, robustness checks, and heterogeneity analysis to show that CEOs with financial backgrounds significantly increase corporate financialization via managerial overconfidence and alleviated financing constraints—especially in non-SOEs and low-cash-flow firms.",
         doi: "https://doi.org/10.1016/j.frl.2024.106382",
+        pdfUrl: "assets/papers/kang2025-ceo-financialization.pdf",
         roleTag: "SSCI Q1 · 2nd Author"
       },
       {
@@ -585,6 +640,7 @@ window.SITE_CONTENT = {
         venueHtml: `<em>Advances in Economic Development and Management Research (AEDMR)</em>, Vol. 3(1), pp. 58–63, Aug 2024`,
         summary: "Examines 24,643 Chinese A-share firm-year observations (2015–2021) by pairing text-mined annual-report digital transformation indices with Huazheng ESG ratings. Multiple regression, quantile regression, and Bootstrap resampling confirm a significant positive impact with a pronounced threshold amplification effect.",
         doi: "https://doi.org/10.61935/aedmr.3.1.2024.p58",
+        pdfUrl: "assets/papers/xu2024-digital-transformation-esg.pdf",
         roleTag: "EI · Sole Author"
       }
     ],
@@ -609,7 +665,9 @@ window.SITE_CONTENT = {
         title: "Commodity Options Risk Monitoring & Alert Prototype",
         highlight: "🏆 National 3rd Prize · 5th China Graduate FinTech Competition",
         desc: "Built a quantitative risk prototype covering 35 commodity option underlyings on cleaned 15-minute quotes. Constructed total-variance implied volatility surfaces and gridded Greeks surfaces, extracting 12 structural risk signals fed into a percentile-threshold state machine generating traceable Level 0–3 alerts.",
-        tags: ["Python", "IV Surface", "Greeks", "Risk Control"]
+        tags: ["Python", "IV Surface", "Greeks", "Risk Control"],
+        linkUrl: POLYU_FINTECH_NEWS_URL,
+        linkLabel: "PolyU AMA News"
       },
       {
         featured: false,
@@ -710,8 +768,10 @@ window.SITE_CONTENT = {
         degree: "B.Mgt. in International Accounting (ISEC) · School of Finance (Full-time)",
         badges: ["GPA 3.65 / 4.0", "Top 10%", "Honors Bachelor's Degree", "Outstanding Graduate & Thesis"],
         detail: "Undergraduate Thesis: Impact of Corporate Social Responsibility on Green Innovation under Dual Carbon Goals — Empirical Evidence from Heavily Polluting A-Share Firms.",
-        proofId: "jxnuHonors",
-        proofLabel: "Honors Degree"
+        proofId: "jxnuDocs",
+        proofLabel: "Degree & Verifications (5)",
+        extraPdfUrl: "assets/proofs/jxnu-transcript-en.pdf",
+        extraPdfLabel: "Official Transcript PDF"
       },
       {
         logo: "assets/images/logo-cambridge.png",
@@ -722,14 +782,16 @@ window.SITE_CONTENT = {
         badges: ["Grade A- (83 / 4.50 · Excellent)", "Outstanding Individual Ref.", "Winning Team Ref."],
         detail: "Completed Cambridge seminars in Financial Economics and Game Theory; contributed to the winning final project presentation (Tesla Lithium Mining Analysis) and received two recommendation letters from Dr. Charles Roddie (Sidney Sussex College, University of Cambridge).",
         proofId: "cambridge",
-        proofLabel: "Certs & References"
+        proofLabel: "Certs & References (4)"
       }
     ],
     honors: [
       {
         date: "2026.10",
-        text: "<strong>National Third Prize</strong>, 5th China Graduate FinTech Innovation Competition",
-        level: "National"
+        text: `<a href="${POLYU_FINTECH_NEWS_URL}" target="_blank" rel="noopener noreferrer"><strong>National Third Prize</strong>, 5th China Graduate FinTech Innovation Competition</a>`,
+        level: "National",
+        extUrl: POLYU_FINTECH_NEWS_URL,
+        extLabel: "PolyU AMA News"
       },
       {
         date: "2026.09",

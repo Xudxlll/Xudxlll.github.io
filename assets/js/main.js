@@ -1,7 +1,7 @@
 /* ==========================================================================
    Jiahao Xu (徐嘉皓) - Academic Homepage Interactivity
    - Default language: zh (Chinese), instant toggle to en (English)
-   - Interactive proof material hover + lightbox modal (with new-tab link)
+   - Language-aware interactive proof modal + direct PDF/news links
    - Email click-to-copy toast
    - Scroll-spy active section highlight & mobile nav drawer
    ========================================================================== */
@@ -15,7 +15,8 @@
   let activeProofIndex = 0;
   let toastTimer = null;
 
-  const DOC_ICON_SVG = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>`;
+  const DOC_ICON_SVG = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>`;
+  const EXT_ICON_SVG = `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>`;
 
   function detectInitialLang() {
     const params = new URLSearchParams(window.location.search);
@@ -81,9 +82,28 @@
     if (el) el.textContent = text;
   }
 
+  function getGalleryItems(gallery, lang) {
+    if (!gallery) return [];
+    if (gallery.itemsByLang) {
+      const list = gallery.itemsByLang[lang] || gallery.itemsByLang.zh || [];
+      return list.map((it) => ({ src: it.src, label: it.label }));
+    }
+    return (gallery.items || []).map((it) => ({
+      src: it.src,
+      label: typeof it.label === "string" ? it.label : it.label[lang] || it.label.zh
+    }));
+  }
+
   function renderProofChip(proofId, label) {
     if (!proofId) return "";
     return `<button type="button" class="proof-chip" data-proof-open="${proofId}">${DOC_ICON_SVG}<span>${escapeHtml(label)}</span></button>`;
+  }
+
+  function renderExtChip(url, label, isPdf) {
+    if (!url) return "";
+    const cls = isPdf ? "ext-chip ext-chip--pdf" : "ext-chip";
+    const icon = isPdf ? DOC_ICON_SVG : EXT_ICON_SVG;
+    return `<a class="${cls}" href="${url}" target="_blank" rel="noopener noreferrer">${icon}<span>${escapeHtml(label)}</span></a>`;
   }
 
   function renderAll(lang) {
@@ -146,7 +166,11 @@
         .map((item) => {
           const rowClass = item.proofId ? "news-item is-proof-row" : "news-item";
           const rowAttr = item.proofId ? ` data-proof-row="${item.proofId}"` : "";
-          const chip = item.proofId ? renderProofChip(item.proofId, item.proofLabel || data.meta.viewProof) : "";
+          const chip = item.proofId
+            ? renderProofChip(item.proofId, item.proofLabel || data.meta.viewProof)
+            : item.extUrl
+              ? renderExtChip(item.extUrl, item.extLabel || data.meta.viewProof, item.extIsPdf)
+              : "";
           return `
           <div class="${rowClass}"${rowAttr}>
             <span class="news-date">${item.date}</span>
@@ -156,7 +180,7 @@
         .join("");
     }
 
-    // 3. Publications (clean — no BibTeX clutter)
+    // 3. Publications (DOI + Direct View PDF + uniform icon sizes)
     const pubEl = document.getElementById("publication-list");
     if (pubEl) {
       pubEl.innerHTML = data.publications
@@ -176,9 +200,14 @@
               <p class="paper-summary">${pub.summary}</p>
               <div class="paper-actions">
                 <a class="pill-btn pill-btn--paper" href="${pub.doi}" target="_blank" rel="noopener noreferrer">
-                  ${DOC_ICON_SVG}
+                  ${EXT_ICON_SVG}
                   <span>${data.meta.paperBtn}</span>
                 </a>
+                ${
+                  pub.pdfUrl
+                    ? `<a class="pill-btn pill-btn--pdf" href="${pub.pdfUrl}" target="_blank" rel="noopener noreferrer">${DOC_ICON_SVG}<span>${data.meta.pdfBtn}</span></a>`
+                    : ""
+                }
                 <span class="pill-btn pill-btn--tag">${pub.roleTag}</span>
               </div>
             </div>
@@ -253,6 +282,7 @@
           const cardClass = edu.proofId ? "edu-item edu-item--clickable" : "edu-item";
           const cardAttr = edu.proofId ? ` data-proof-row="${edu.proofId}"` : "";
           const chip = edu.proofId ? renderProofChip(edu.proofId, edu.proofLabel || data.meta.viewProof) : "";
+          const pdfChip = edu.extraPdfUrl ? renderExtChip(edu.extraPdfUrl, edu.extraPdfLabel, true) : "";
           return `
           <article class="${cardClass}"${cardAttr}>
             <div class="edu-item__logo">
@@ -272,6 +302,7 @@
                   )
                   .join("")}
                 ${chip}
+                ${pdfChip}
               </div>
               <p class="edu-item__detail">${edu.detail}</p>
             </div>
@@ -287,7 +318,11 @@
         .map((h) => {
           const rowClass = h.proofId ? "honor-item is-proof-row" : "honor-item";
           const rowAttr = h.proofId ? ` data-proof-row="${h.proofId}"` : "";
-          const chip = h.proofId ? renderProofChip(h.proofId, h.proofLabel || data.meta.viewProof) : "";
+          const chip = h.proofId
+            ? renderProofChip(h.proofId, h.proofLabel || data.meta.viewProof)
+            : h.extUrl
+              ? renderExtChip(h.extUrl, h.extLabel || data.meta.viewProof, h.extIsPdf)
+              : "";
           return `
           <li class="${rowClass}"${rowAttr}>
             <span class="honor-item__date">${h.date}</span>
@@ -317,7 +352,7 @@
       metaEl.innerHTML = `<span>${data.meta.footerLeft}</span><span>${data.meta.footerRight}</span>`;
     }
 
-    // Refresh modal labels if open during language switch
+    // Refresh modal labels/language-aware tabs if open during language switch
     if (activeProofId) {
       renderProofModal();
     }
@@ -327,9 +362,10 @@
 
   function openProofModal(proofId, index) {
     const gallery = window.PROOF_GALLERIES && window.PROOF_GALLERIES[proofId];
-    if (!gallery || !gallery.items.length) return;
+    const items = getGalleryItems(gallery, currentLang);
+    if (!gallery || !items.length) return;
     activeProofId = proofId;
-    activeProofIndex = Math.max(0, Math.min(index || 0, gallery.items.length - 1));
+    activeProofIndex = Math.max(0, Math.min(index || 0, items.length - 1));
     renderProofModal();
     const modal = document.getElementById("proof-modal");
     if (modal) {
@@ -348,9 +384,12 @@
 
   function renderProofModal() {
     const gallery = window.PROOF_GALLERIES && window.PROOF_GALLERIES[activeProofId];
-    if (!gallery) return;
+    const items = getGalleryItems(gallery, currentLang);
+    if (!gallery || !items.length) return;
 
-    const item = gallery.items[activeProofIndex] || gallery.items[0];
+    if (activeProofIndex >= items.length) activeProofIndex = 0;
+    const item = items[activeProofIndex];
+
     setText("proof-modal-title", gallery.title[currentLang] || gallery.title.zh);
 
     const privacyEl = document.getElementById("proof-modal-privacy");
@@ -362,7 +401,7 @@
     const imgEl = document.getElementById("proof-modal-img");
     if (imgEl) {
       imgEl.src = item.src;
-      imgEl.alt = item.label[currentLang] || item.label.zh;
+      imgEl.alt = item.label;
     }
 
     const openLink = document.getElementById("proof-modal-open-link");
@@ -372,12 +411,12 @@
 
     const tabsEl = document.getElementById("proof-modal-tabs");
     if (tabsEl) {
-      if (gallery.items.length > 1) {
+      if (items.length > 1) {
         tabsEl.hidden = false;
-        tabsEl.innerHTML = gallery.items
+        tabsEl.innerHTML = items
           .map(
             (it, idx) =>
-              `<button type="button" class="proof-modal__tab ${idx === activeProofIndex ? "is-active" : ""}" data-proof-tab="${idx}">${escapeHtml(it.label[currentLang] || it.label.zh)}</button>`
+              `<button type="button" class="proof-modal__tab ${idx === activeProofIndex ? "is-active" : ""}" data-proof-tab="${idx}">${escapeHtml(it.label)}</button>`
           )
           .join("");
       } else {
@@ -448,15 +487,13 @@
       });
     }
 
-    // Proof preview delegation (buttons and clickable rows)
+    // Proof preview delegation
     document.addEventListener("click", (e) => {
-      // Close modal
       if (e.target.closest("[data-modal-close]")) {
         closeProofModal();
         return;
       }
 
-      // Switch proof tab inside modal
       const tabBtn = e.target.closest("[data-proof-tab]");
       if (tabBtn && activeProofId) {
         activeProofIndex = Number(tabBtn.dataset.proofTab) || 0;
@@ -464,7 +501,6 @@
         return;
       }
 
-      // Open proof from explicit chip/button
       const openBtn = e.target.closest("[data-proof-open]");
       if (openBtn) {
         e.stopPropagation();
@@ -472,28 +508,28 @@
         return;
       }
 
-      // Open proof from clickable row/card (unless clicking an inner external link)
       const proofRow = e.target.closest("[data-proof-row]");
       if (proofRow && !e.target.closest("a")) {
         openProofModal(proofRow.dataset.proofRow, 0);
       }
     });
 
-    // Keyboard support for modal (Escape, Left/Right arrows)
+    // Keyboard support for modal
     document.addEventListener("keydown", (e) => {
       if (!activeProofId) return;
       if (e.key === "Escape") {
         closeProofModal();
       } else if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
         const gallery = window.PROOF_GALLERIES[activeProofId];
-        if (!gallery || gallery.items.length < 2) return;
+        const items = getGalleryItems(gallery, currentLang);
+        if (items.length < 2) return;
         const delta = e.key === "ArrowRight" ? 1 : -1;
-        activeProofIndex = (activeProofIndex + delta + gallery.items.length) % gallery.items.length;
+        activeProofIndex = (activeProofIndex + delta + items.length) % items.length;
         renderProofModal();
       }
     });
 
-    // Scroll spy (throttled via rAF)
+    // Scroll spy
     let ticking = false;
     window.addEventListener(
       "scroll",
