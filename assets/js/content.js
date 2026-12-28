@@ -1,16 +1,29 @@
 /* ==========================================================================
    Bilingual Content Store (Default: zh | Toggle: en)
-   Edit this file to update any text or proof links on the homepage.
+   Single proofs jump directly in a new tab; multi-doc packs open a tabbed viewer.
    ========================================================================== */
 
 const POLYU_FINTECH_NEWS_URL =
   "https://www.polyu.edu.hk/ama/news-and-events/news/2026/20261126_msc-students-won-3rd-prize-in-china-fintech-competition/";
 
+const PROOF_URLS = {
+  polyuOffer: "assets/proofs/proof-polyu-offer.jpg",
+  tarena2026: "assets/proofs/proof-tarena-2026.jpg",
+  enterprise2024: "assets/proofs/proof-enterprise-2024.jpg",
+  eastmoney2024: "assets/proofs/proof-eastmoney-2024.jpg",
+  ielts: "assets/proofs/proof-ielts.jpg",
+  jxnuHonors: "assets/proofs/proof-jxnu-honors.jpg",
+  jxnuTranscriptZh: "assets/proofs/jxnu-transcript-zh.pdf",
+  jxnuTranscriptEn: "assets/proofs/jxnu-transcript-en.pdf",
+  paperFrlPdf: "assets/papers/kang2025-ceo-financialization.pdf",
+  paperEsgPdf: "assets/papers/xu2024-digital-transformation-esg.pdf"
+};
+
 window.PROOF_GALLERIES = {
   cambridge: {
     redacted: false,
     title: {
-      zh: "剑桥大学跨学科暑期学校 · 证明与推荐信",
+      zh: "剑桥大学跨学科暑期学校 · 证书、成绩单与推荐信",
       en: "Cambridge Interdisciplinary Summer School · Certificates & References"
     },
     items: [
@@ -29,19 +42,6 @@ window.PROOF_GALLERIES = {
       {
         src: "assets/proofs/proof-cambridge-rec-team.jpg",
         label: { zh: "优秀小组推荐信", en: "Winning Team Reference" }
-      }
-    ]
-  },
-  polyuOffer: {
-    redacted: false,
-    title: {
-      zh: "香港理工大学 · 录取通知书 (Notice of Offer)",
-      en: "The Hong Kong Polytechnic University · Notice of Offer"
-    },
-    items: [
-      {
-        src: "assets/proofs/proof-polyu-offer.jpg",
-        label: { zh: "录取通知书", en: "Notice of Offer" }
       }
     ]
   },
@@ -67,75 +67,6 @@ window.PROOF_GALLERIES = {
         { src: "assets/proofs/proof-jxnu-roll-zh.jpg", label: "Enrollment Verification" }
       ]
     }
-  },
-  jxnuHonors: {
-    redacted: false,
-    title: {
-      zh: "江西师范大学 · 荣誉学士学位证书",
-      en: "Jiangxi Normal University · Honors Bachelor's Degree"
-    },
-    items: [
-      {
-        src: "assets/proofs/proof-jxnu-honors.jpg",
-        label: { zh: "荣誉学士学位证", en: "Honors Degree" }
-      },
-      {
-        src: "assets/proofs/proof-jxnu-diploma.jpg",
-        label: { zh: "毕业证书", en: "Graduation Certificate" }
-      }
-    ]
-  },
-  tarena2026: {
-    redacted: false,
-    title: {
-      zh: "AIDTN2605 全国项目峰会 · 第二名荣誉证书",
-      en: "AIDTN2605 National Project Summit · 2nd Place Certificate"
-    },
-    items: [
-      {
-        src: "assets/proofs/proof-tarena-2026.jpg",
-        label: { zh: "荣誉证书", en: "Certificate" }
-      }
-    ]
-  },
-  enterprise2024: {
-    redacted: false,
-    title: {
-      zh: "2024 年全国企业竞争模拟大赛 · 全国一等奖",
-      en: "2024 National Enterprise Competition Simulation · National 1st Prize"
-    },
-    items: [
-      {
-        src: "assets/proofs/proof-enterprise-2024.jpg",
-        label: { zh: "全国一等奖证书", en: "1st Prize Certificate" }
-      }
-    ]
-  },
-  eastmoney2024: {
-    redacted: false,
-    title: {
-      zh: "第九届“东方财富杯”全国大学生金融挑战赛 · 省赛一等奖",
-      en: "9th EastMoney Cup National Financial Challenge · Provincial 1st Prize"
-    },
-    items: [
-      {
-        src: "assets/proofs/proof-eastmoney-2024.jpg",
-        label: { zh: "省赛一等奖证书", en: "Provincial 1st Prize" }
-      }
-    ]
-  },
-  ielts: {
-    redacted: true,
-    title: {
-      zh: "雅思学术类成绩单 · 总分 7.0",
-      en: "IELTS Academic Test Report Form · Overall 7.0"
-    },
-    items: [
-      {
-        src: "assets/proofs/proof-ielts.jpg",
-        label: { zh: "雅思成绩单", en: "IELTS TRF" }
-      }
-    ]
   }
 };
 
@@ -148,9 +79,6 @@ window.SITE_CONTENT = {
       copiedEmail: "已复制邮箱：13044955627@163.com",
       paperBtn: "论文原文 (DOI)",
       pdfBtn: "查看 PDF",
-      viewProof: "查看证明",
-      viewCert: "查看证书",
-      proofHint: "蓝色下划线文字与标签均可直接点击跳转或预览证明材料",
       modalOpenNewTab: "新标签页打开",
       modalRedacted: "仅证件号后四位脱敏",
       footerLeft: "© 2026 徐嘉皓 (Jiahao Xu)",
@@ -184,17 +112,15 @@ window.SITE_CONTENT = {
       honors: "🏅 荣誉奖项与技能"
     },
     aboutParagraphs: [
-      `我是<strong>徐嘉皓（Jiahao Xu）</strong>，目前就读于 <a class="org-chip org-chip--polyu" href="https://www.polyu.edu.hk/ama/" target="_blank" rel="noopener noreferrer"><img class="org-chip__logo" src="assets/images/logo-polyu.png" alt="PolyU">香港理工大学</a> 计算机及数学科学学院应用数学系，攻读<strong>量化金融与金融科技（Quantitative Finance &amp; FinTech）</strong>硕士学位（预计 2027 年 3 月毕业，GPA <strong>4.0/4.3</strong>，年级 <strong>Top 5%</strong>）。`,
-      `此前，我于 2025 年本科毕业于 <a class="org-chip org-chip--jxnu" href="https://www.jxnu.edu.cn/" target="_blank" rel="noopener noreferrer"><img class="org-chip__logo" src="assets/images/logo-jxnu.png" alt="JXNU">江西师范大学</a> 财政金融学院国际会计学（ISEC）专业（年级 <strong>Top 10%</strong>），获<strong>荣誉学士学位</strong>、优秀毕业生与优秀毕业论文；2024 年暑期赴英国剑桥大学参加跨学科夏校并获优秀个人及优秀小组双封推荐信。我也曾在<strong>深圳市德远投资有限公司</strong>与<strong>东北证券</strong>数字金融部实习，兼具财务分析功底与量化建模经验。`,
+      `我是<strong>徐嘉皓（Jiahao Xu）</strong>，目前就读于 <a class="org-chip org-chip--polyu" href="https://www.polyu.edu.hk/ama/" target="_blank" rel="noopener noreferrer"><img class="org-chip__logo" src="assets/images/logo-polyu.png" alt="PolyU">香港理工大学</a> 计算机及数学科学学院应用数学系，攻读<a href="${PROOF_URLS.polyuOffer}" target="_blank" rel="noopener noreferrer"><strong>量化金融与金融科技（Quantitative Finance &amp; FinTech）</strong></a>硕士学位（预计 2027 年 3 月毕业，GPA <strong>4.0/4.3</strong>，年级 <strong>Top 5%</strong>）。`,
+      `此前，我于 2025 年本科毕业于 <a class="org-chip org-chip--jxnu" href="https://www.jxnu.edu.cn/" target="_blank" rel="noopener noreferrer"><img class="org-chip__logo" src="assets/images/logo-jxnu.png" alt="JXNU">江西师范大学</a> 财政金融学院国际会计学（ISEC）专业（年级 <strong>Top 10%</strong>），获<button type="button" class="inline-proof-link" data-proof-open="jxnuDocs"><strong>荣誉学士学位</strong></button>、优秀毕业生与优秀毕业论文；2024 年暑期赴英国<button type="button" class="inline-proof-link" data-proof-open="cambridge"><strong>剑桥大学跨学科夏校</strong></button>并获优秀个人及优秀小组双封推荐信。我也曾在<strong>深圳市德远投资有限公司</strong>与<strong>东北证券</strong>数字金融部实习，兼具财务分析功底与量化建模经验。`,
       `<strong>研究与实践方向：</strong>关注<strong>量化研究与多因子建模</strong>、<strong>衍生品波动率与风控</strong>，以及 <strong>AI 辅助投研工具</strong>。近期我独立开发并上线了个人量化投研平台 <a href="https://quantwork.space" target="_blank" rel="noopener noreferrer"><strong>QuantWork</strong></a>，将行情财务数据、策略回测与 AI 研报辅助整合到同一工作台，方便自己和个人研究者更高效地验证想法。`,
       `<strong>交流与机会：</strong>长期欢迎关于量化研究、金融市场与数据应用的交流探讨；目前意向在<strong>深圳</strong>发展，重点关注<strong>量化金融</strong>、<strong>券商方向</strong>、<strong>商业分析与数据分析</strong>，以及<strong>运营或产品</strong>相关机会，欢迎通过 <a href="mailto:13044955627@163.com">邮件联系</a>。`
     ],
     news: [
       {
         date: "2026.10",
-        html: `🏆 获<a href="${POLYU_FINTECH_NEWS_URL}" target="_blank" rel="noopener noreferrer"><strong>第五届中国研究生金融科技创新大赛全国三等奖</strong></a>（商品期权风险监控与预警原型，获港理工应用数学系官网报道）。`,
-        extUrl: POLYU_FINTECH_NEWS_URL,
-        extLabel: "港理工官网新闻"
+        html: `🏆 获<a href="${POLYU_FINTECH_NEWS_URL}" target="_blank" rel="noopener noreferrer"><strong>第五届中国研究生金融科技创新大赛全国三等奖</strong></a>（商品期权风险监控与预警原型，获港理工应用数学系官网报道）。`
       },
       {
         date: "2026.09",
@@ -206,9 +132,7 @@ window.SITE_CONTENT = {
       },
       {
         date: "2026.07",
-        html: `🥈 独立搭建的金融研究 AI 工作流（百度千帆 + 广发证券财经 MCP）获 <strong>AIDTN2605 全国项目峰会第二名</strong>。`,
-        proofId: "tarena2026",
-        proofLabel: "查看证书"
+        html: `🥈 独立搭建的金融研究 AI 工作流（百度千帆 + 广发证券财经 MCP）获 <a href="${PROOF_URLS.tarena2026}" target="_blank" rel="noopener noreferrer"><strong>AIDTN2605 全国项目峰会第二名</strong></a>。`
       },
       {
         date: "2026.01",
@@ -216,9 +140,7 @@ window.SITE_CONTENT = {
       },
       {
         date: "2025.09",
-        html: `🎓 入学<strong>香港理工大学</strong>应用数学系，攻读量化金融与金融科技硕士学位。`,
-        proofId: "polyuOffer",
-        proofLabel: "录取通知书"
+        html: `🎓 入学<a href="${PROOF_URLS.polyuOffer}" target="_blank" rel="noopener noreferrer"><strong>香港理工大学</strong></a>应用数学系，攻读量化金融与金融科技硕士学位。`
       },
       {
         date: "2025.06",
@@ -226,35 +148,23 @@ window.SITE_CONTENT = {
       },
       {
         date: "2025.06",
-        html: `🎓 毕业于<strong>江西师范大学</strong>，获<strong>荣誉学士学位</strong>、优秀毕业生及优秀毕业论文。`,
-        proofId: "jxnuDocs",
-        proofLabel: "学历与学位证明"
+        html: `🎓 毕业于<strong>江西师范大学</strong>，获<button type="button" class="inline-proof-link" data-proof-open="jxnuDocs"><strong>荣誉学士学位</strong></button>、优秀毕业生及优秀毕业论文。`
       },
       {
         date: "2025.01",
-        html: `📄 合作论文 <a href="https://doi.org/10.1016/j.frl.2024.106382" target="_blank" rel="noopener noreferrer"><em>CEO financial background and corporate financialization</em></a> 正式发表于 <strong>Finance Research Letters</strong>（SSCI 二区 / Q1）。`,
-        extUrl: "assets/papers/kang2025-ceo-financialization.pdf",
-        extLabel: "查看 PDF",
-        extIsPdf: true
+        html: `📄 合作论文 <a href="${PROOF_URLS.paperFrlPdf}" target="_blank" rel="noopener noreferrer"><em>CEO financial background and corporate financialization</em></a> 正式发表于 <strong>Finance Research Letters</strong>（SSCI 二区 / Q1）。`
       },
       {
         date: "2024.08",
-        html: `🏛️ 赴英国<strong>剑桥大学（Murray Edwards College）</strong>参加跨学科暑期学校，总评 <strong>A-（Excellent）</strong>，获<strong>优秀个人</strong>与<strong>优秀小组</strong>双封教授推荐信。`,
-        proofId: "cambridge",
-        proofLabel: "证书与推荐信"
+        html: `🏛️ 赴英国<button type="button" class="inline-proof-link" data-proof-open="cambridge"><strong>剑桥大学（Murray Edwards College）跨学科暑期学校</strong></button>，总评 <strong>A-（Excellent）</strong>，获优秀个人与优秀小组双封教授推荐信。`
       },
       {
         date: "2024.08",
-        html: `📄 独立一作论文发表于 <a href="https://doi.org/10.61935/aedmr.3.1.2024.p58" target="_blank" rel="noopener noreferrer"><strong>AEDMR 2024</strong></a>（EI 检索）。`,
-        extUrl: "assets/papers/xu2024-digital-transformation-esg.pdf",
-        extLabel: "查看 PDF",
-        extIsPdf: true
+        html: `📄 独立一作论文发表于 <a href="${PROOF_URLS.paperEsgPdf}" target="_blank" rel="noopener noreferrer"><strong>AEDMR 2024</strong></a>（EI 检索）。`
       },
       {
         date: "2024.06",
-        html: `🏆 带队获 <strong>2024 年全国企业竞争模拟大赛全国一等奖</strong>（数智沙盘赛道）。`,
-        proofId: "enterprise2024",
-        proofLabel: "查看证书"
+        html: `🏆 带队获 <a href="${PROOF_URLS.enterprise2024}" target="_blank" rel="noopener noreferrer"><strong>2024 年全国企业竞争模拟大赛全国一等奖</strong></a>（数智沙盘赛道）。`
       }
     ],
     publications: [
@@ -267,7 +177,7 @@ window.SITE_CONTENT = {
         venueHtml: `<em>Finance Research Letters</em>, Vol. 71, 106382, Jan 2025`,
         summary: "基于 2008–2022 年中国 A 股上市公司面板数据，采用固定效应回归、稳健性与异质性检验，实证揭示具有金融背景的 CEO 通过提升管理者过度自信与缓解企业融资约束显著促进企业金融化，且该效应在非国有企业和低现金流企业中更为突出。",
         doi: "https://doi.org/10.1016/j.frl.2024.106382",
-        pdfUrl: "assets/papers/kang2025-ceo-financialization.pdf",
+        pdfUrl: PROOF_URLS.paperFrlPdf,
         roleTag: "SSCI Q1 · 二作"
       },
       {
@@ -279,7 +189,7 @@ window.SITE_CONTENT = {
         venueHtml: `<em>Advances in Economic Development and Management Research (AEDMR)</em>, Vol. 3(1), pp. 58–63, Aug 2024`,
         summary: "基于 2015–2021 年 24,643 个中国 A 股样本，结合年报文本数字化指标、华证 ESG 评级与财务治理变量，通过多元回归、分位数回归、Bootstrap 重抽样与共线性诊断，证实企业数字化转型对 ESG 表现存在显著正向促进与门槛放大效应。",
         doi: "https://doi.org/10.61935/aedmr.3.1.2024.p58",
-        pdfUrl: "assets/papers/xu2024-digital-transformation-esg.pdf",
+        pdfUrl: PROOF_URLS.paperEsgPdf,
         roleTag: "EI · 独立一作"
       }
     ],
@@ -290,6 +200,7 @@ window.SITE_CONTENT = {
         category: "QUANT WORKBENCH",
         period: "2026.01 – 至今",
         title: "QuantWork 个人量化投研平台",
+        titleUrl: "https://quantwork.space",
         highlight: "🚀 独立全栈上线 · 产品定义与开发",
         desc: "从 0 到 1 独立开发并上线的 Web 量化投研工作台。整合行情与财务看板、自定义因子库及单因子分层/多因子/信号策略三类贴近实盘约束的回测流程，同时集成 AI 投研助手，将本地数据查询、联网资讯检索与结构化研报生成串联起来，提升日常研究效率。",
         tags: ["Python", "SQL", "Backtesting", "AI Workflow"],
@@ -302,6 +213,7 @@ window.SITE_CONTENT = {
         category: "DERIVATIVES RISK CONTROL",
         period: "2026.07 – 2026.08",
         title: "商品期权风险监控与预警原型",
+        titleUrl: POLYU_FINTECH_NEWS_URL,
         highlight: "🏆 第五届中国研究生金融科技创新大赛 全国三等奖",
         desc: "面向期货公司商品期权风控场景，开发覆盖 35 个商品品种的量化监控原型。清洗 15 分钟频报价，基于总方差框架拟合隐含波动率曲面与网格化 Greeks 风险曲面，提取期限结构、报价约束与 Greeks 集中度等 12 项证据，结合分位阈值与状态机输出 0–3 级可追溯预警。",
         tags: ["Python", "IV Surface", "Greeks", "Risk Control"],
@@ -324,11 +236,10 @@ window.SITE_CONTENT = {
         category: "AI WORKFLOW · MCP",
         period: "2026.06 – 2026.07",
         title: "金融研究 AI 工作流（百度千帆 + MCP）",
+        titleUrl: PROOF_URLS.tarena2026,
         highlight: "🥈 AIDTN2605 全国项目峰会 第二名",
         desc: "面向金融信息检索与研报生成需求，独立完成场景梳理、意图识别分支路由与百度千帆工作流搭建。接入百度搜索与广发证券财经 MCP，实现从自然语言提问、外部财经工具调用到结构化深度研究报告生成的自动化闭环。",
-        tags: ["Baidu Qianfan", "MCP", "Intent Routing", "Report Gen"],
-        proofId: "tarena2026",
-        proofLabel: "查看获奖证书"
+        tags: ["Baidu Qianfan", "MCP", "Intent Routing", "Report Gen"]
       },
       {
         featured: false,
@@ -391,46 +302,49 @@ window.SITE_CONTENT = {
       {
         logo: "assets/images/logo-polyu.png",
         logoAlt: "香港理工大学校徽",
-        school: "香港理工大学 (The Hong Kong Polytechnic University)",
+        schoolHtml: `<a href="${PROOF_URLS.polyuOffer}" target="_blank" rel="noopener noreferrer">香港理工大学 (The Hong Kong Polytechnic University)</a>`,
         period: "2025.09 – 2027.03（预计）",
-        degree: "计算机及数学科学学院 · 应用数学系 · 量化金融与金融科技（全日制硕士）",
-        badges: ["GPA 4.0 / 4.3", "年级 TOP 5%", "优秀授课型研究生奖学金"],
-        detail: "核心课程：衍生品定价、投资组合管理、算法交易、固定收益与信用风险、时间序列分析与机器学习/深度学习金融建模。",
-        proofId: "polyuOffer",
-        proofLabel: "录取通知书"
+        degreeHtml: `计算机及数学科学学院 · 应用数学系 · <a href="${PROOF_URLS.polyuOffer}" target="_blank" rel="noopener noreferrer">量化金融与金融科技（全日制硕士）</a>`,
+        badges: [
+          { text: "GPA 4.0 / 4.3" },
+          { text: "年级 TOP 5%" },
+          { text: "优秀授课型研究生奖学金", amber: true }
+        ],
+        detail: "核心课程：衍生品定价、投资组合管理、算法交易、固定收益与信用风险、时间序列分析与机器学习/深度学习金融建模。"
       },
       {
         logo: "assets/images/logo-jxnu.png",
         logoAlt: "江西师范大学校徽",
-        school: "江西师范大学 (Jiangxi Normal University)",
+        schoolHtml: `<button type="button" class="inline-proof-link" data-proof-open="jxnuDocs">江西师范大学 (Jiangxi Normal University)</button>`,
         period: "2021.09 – 2025.06",
-        degree: "财政金融学院 · 国际会计学 (ISEC) · 管理学学士（全日制）",
-        badges: ["GPA 3.65 / 4.0", "年级 TOP 10%", "荣誉学士学位", "优秀毕业生 & 优秀论文"],
-        detail: "本科毕业论文：《“双碳”背景下社会责任履行对企业绿色创新的影响研究——来自重污染行业 A 股上市公司的经验证据》。",
-        proofId: "jxnuDocs",
-        proofLabel: "学历/学位/学籍证明 (5份)",
-        extraPdfUrl: "assets/proofs/jxnu-transcript-zh.pdf",
-        extraPdfLabel: "成绩验证报告 PDF"
+        degreeHtml: `财政金融学院 · <button type="button" class="inline-proof-link" data-proof-open="jxnuDocs">国际会计学 (ISEC) · 管理学学士（全日制）</button>`,
+        badges: [
+          { text: "GPA 3.65 / 4.0", href: PROOF_URLS.jxnuTranscriptZh },
+          { text: "年级 TOP 10%" },
+          { text: "荣誉学士学位", amber: true, proofId: "jxnuDocs" },
+          { text: "优秀毕业生 & 优秀论文", amber: true }
+        ],
+        detail: `本科毕业论文：《“双碳”背景下社会责任履行对企业绿色创新的影响研究——来自重污染行业 A 股上市公司的经验证据》；附<a href="${PROOF_URLS.jxnuTranscriptZh}" target="_blank" rel="noopener noreferrer">官方成绩验证报告</a>及<button type="button" class="inline-proof-link" data-proof-open="jxnuDocs">毕业证、学位证与学信网验证材料</button>。`
       },
       {
         logo: "assets/images/logo-cambridge.png",
         logoAlt: "剑桥暑期夏校徽章",
-        school: "剑桥大学跨学科暑期学校 (Murray Edwards College, Cambridge)",
+        schoolHtml: `<button type="button" class="inline-proof-link" data-proof-open="cambridge">剑桥大学跨学科暑期学校 (Murray Edwards College, Cambridge)</button>`,
         period: "2024.08",
-        degree: "商业、经济与管理方向 · 暑期学术交流项目（全英文授课）",
-        badges: ["总评 A- (83 / 4.50 · Excellent)", "优秀个人推荐信", "优秀小组冠军推荐信"],
-        detail: "修读金融经济学与博弈论等剑桥学者专题课程，并在结业商业案例（Tesla 锂矿业务评估）汇报中作为获胜团队核心成员获得剑桥大学西德尼·苏塞克斯学院 Dr. Charles Roddie 签发的两封推荐信。",
-        proofId: "cambridge",
-        proofLabel: "证书与推荐信 (4份)"
+        degreeHtml: `商业、经济与管理方向 · <button type="button" class="inline-proof-link" data-proof-open="cambridge">暑期学术交流项目（全英文授课）</button>`,
+        badges: [
+          { text: "总评 A- (83 / 4.50 · Excellent)", proofId: "cambridge" },
+          { text: "优秀个人推荐信", amber: true, proofId: "cambridge" },
+          { text: "优秀小组冠军推荐信", amber: true, proofId: "cambridge" }
+        ],
+        detail: "修读金融经济学与博弈论等剑桥学者专题课程，并在结业商业案例（Tesla 锂矿业务评估）汇报中作为获胜团队核心成员获得剑桥大学西德尼·苏塞克斯学院 Dr. Charles Roddie 签发的两封推荐信。"
       }
     ],
     honors: [
       {
         date: "2026.10",
         text: `<a href="${POLYU_FINTECH_NEWS_URL}" target="_blank" rel="noopener noreferrer"><strong>第五届中国研究生金融科技创新大赛 全国三等奖</strong></a>（商品期权风险监控与预警）`,
-        level: "国家级",
-        extUrl: POLYU_FINTECH_NEWS_URL,
-        extLabel: "港理工官网新闻"
+        level: "国家级"
       },
       {
         date: "2026.09",
@@ -439,17 +353,13 @@ window.SITE_CONTENT = {
       },
       {
         date: "2026.07",
-        text: "<strong>AIDTN2605 全国项目峰会 第二名</strong>（金融研究 AI 工作流项目）",
-        level: "全国赛",
-        proofId: "tarena2026",
-        proofLabel: "查看证明"
+        text: `<a href="${PROOF_URLS.tarena2026}" target="_blank" rel="noopener noreferrer"><strong>AIDTN2605 全国项目峰会 第二名</strong></a>（金融研究 AI 工作流项目）`,
+        level: "全国赛"
       },
       {
         date: "2025.06",
-        text: "<strong>江西师范大学 荣誉学士学位、优秀毕业生、优秀毕业论文</strong>",
-        level: "校级",
-        proofId: "jxnuHonors",
-        proofLabel: "查看证明"
+        text: `江西师范大学 <a href="${PROOF_URLS.jxnuHonors}" target="_blank" rel="noopener noreferrer"><strong>荣誉学士学位</strong></a>、<strong>优秀毕业生、优秀毕业论文</strong>`,
+        level: "校级"
       },
       {
         date: "2025.05",
@@ -458,17 +368,13 @@ window.SITE_CONTENT = {
       },
       {
         date: "2024.08",
-        text: "<strong>剑桥大学跨学科暑期学校 优秀个人 &amp; 优秀小组</strong>（总评 A-，获剑桥教授双封推荐信）",
-        level: "国际交流",
-        proofId: "cambridge",
-        proofLabel: "证书与推荐信"
+        text: `<button type="button" class="inline-proof-link" data-proof-open="cambridge"><strong>剑桥大学跨学科暑期学校 优秀个人 &amp; 优秀小组</strong></button>（总评 A-，获剑桥教授双封推荐信）`,
+        level: "国际交流"
       },
       {
         date: "2024.06",
-        text: "<strong>2024 年全国企业竞争模拟大赛 全国一等奖</strong>（数智沙盘赛道）",
-        level: "国家级",
-        proofId: "enterprise2024",
-        proofLabel: "查看证明"
+        text: `<a href="${PROOF_URLS.enterprise2024}" target="_blank" rel="noopener noreferrer"><strong>2024 年全国企业竞争模拟大赛 全国一等奖</strong></a>（数智沙盘赛道）`,
+        level: "国家级"
       },
       {
         date: "2024.05",
@@ -477,10 +383,8 @@ window.SITE_CONTENT = {
       },
       {
         date: "2024.05",
-        text: "<strong>第九届“东方财富杯”全国大学生金融挑战赛 省赛一等奖</strong>",
-        level: "省级",
-        proofId: "eastmoney2024",
-        proofLabel: "查看证明"
+        text: `<a href="${PROOF_URLS.eastmoney2024}" target="_blank" rel="noopener noreferrer"><strong>第九届“东方财富杯”全国大学生金融挑战赛 省赛一等奖</strong></a>`,
+        level: "省级"
       }
     ],
     skills: [
@@ -494,9 +398,7 @@ window.SITE_CONTENT = {
       },
       {
         label: "语言能力",
-        value: "中文（母语）、英语（<strong>雅思 IELTS 7.0</strong>，听力 8.5 / 口语 7.0，CEFR C1，可熟练开展英文文献阅读与工作交流）",
-        proofId: "ielts",
-        proofLabel: "雅思成绩单"
+        value: `中文（母语）、英语（<a href="${PROOF_URLS.ielts}" target="_blank" rel="noopener noreferrer"><strong>雅思 IELTS 7.0</strong></a>，听力 8.5 / 口语 7.0，CEFR C1，可熟练开展英文文献阅读与工作交流）`
       }
     ]
   },
@@ -509,9 +411,6 @@ window.SITE_CONTENT = {
       copiedEmail: "Email copied: 13044955627@163.com",
       paperBtn: "Paper (DOI)",
       pdfBtn: "View PDF",
-      viewProof: "View Proof",
-      viewCert: "Certificate",
-      proofHint: "Underlined blue links and proof pills can be clicked directly to open or preview",
       modalOpenNewTab: "Open in New Tab",
       modalRedacted: "ID Last 4 Digits Redacted",
       footerLeft: "© 2026 Jiahao Xu (徐嘉皓)",
@@ -545,17 +444,15 @@ window.SITE_CONTENT = {
       honors: "🏅 Honors, Awards & Skills"
     },
     aboutParagraphs: [
-      `My name is <strong>Jiahao Xu (徐嘉皓)</strong>. I am currently pursuing an MSc degree in <strong>Quantitative Finance &amp; FinTech</strong> in the Department of Applied Mathematics at <a class="org-chip org-chip--polyu" href="https://www.polyu.edu.hk/ama/" target="_blank" rel="noopener noreferrer"><img class="org-chip__logo" src="assets/images/logo-polyu.png" alt="PolyU">The Hong Kong Polytechnic University</a> (expected graduation: March 2027; GPA <strong>4.0/4.3</strong>, <strong>Top 5%</strong>).`,
-      `Previously, I earned my B.Mgt. in International Accounting (ISEC) from the School of Finance at <a class="org-chip org-chip--jxnu" href="https://www.jxnu.edu.cn/" target="_blank" rel="noopener noreferrer"><img class="org-chip__logo" src="assets/images/logo-jxnu.png" alt="JXNU">Jiangxi Normal University</a> in 2025 (<strong>Top 10%</strong>) with an <strong>Honors Bachelor's Degree</strong>, Outstanding Graduate, and Outstanding Thesis honors. In Summer 2024, I attended the Interdisciplinary Summer School at Murray Edwards College, Cambridge, earning both Outstanding Individual and Winning Team recommendation letters. I have also interned at <strong>Shenzhen Deyuan Investment</strong> and <strong>Northeast Securities</strong>.`,
+      `My name is <strong>Jiahao Xu (徐嘉皓)</strong>. I am currently pursuing an MSc degree in <a href="${PROOF_URLS.polyuOffer}" target="_blank" rel="noopener noreferrer"><strong>Quantitative Finance &amp; FinTech</strong></a> in the Department of Applied Mathematics at <a class="org-chip org-chip--polyu" href="https://www.polyu.edu.hk/ama/" target="_blank" rel="noopener noreferrer"><img class="org-chip__logo" src="assets/images/logo-polyu.png" alt="PolyU">The Hong Kong Polytechnic University</a> (expected graduation: March 2027; GPA <strong>4.0/4.3</strong>, <strong>Top 5%</strong>).`,
+      `Previously, I earned my B.Mgt. in International Accounting (ISEC) from the School of Finance at <a class="org-chip org-chip--jxnu" href="https://www.jxnu.edu.cn/" target="_blank" rel="noopener noreferrer"><img class="org-chip__logo" src="assets/images/logo-jxnu.png" alt="JXNU">Jiangxi Normal University</a> in 2025 (<strong>Top 10%</strong>) with an <button type="button" class="inline-proof-link" data-proof-open="jxnuDocs"><strong>Honors Bachelor's Degree</strong></button>, Outstanding Graduate, and Outstanding Thesis honors. In Summer 2024, I attended the <button type="button" class="inline-proof-link" data-proof-open="cambridge"><strong>Interdisciplinary Summer School at Cambridge</strong></button>, earning both Outstanding Individual and Winning Team recommendation letters. I have also interned at <strong>Shenzhen Deyuan Investment</strong> and <strong>Northeast Securities</strong>.`,
       `<strong>Research &amp; Practice:</strong> My interests center on <strong>quantitative research &amp; multi-factor modeling</strong>, <strong>derivatives volatility &amp; risk control</strong>, and <strong>AI-assisted research tools</strong>. Recently, I independently built and launched <a href="https://quantwork.space" target="_blank" rel="noopener noreferrer"><strong>QuantWork</strong></a>, a personal quantitative research workbench that integrates market and financial data, strategy backtesting, and AI-assisted research workflows into one streamlined platform.`,
       `<strong>Collaboration &amp; Opportunities:</strong> Always glad to connect on quantitative finance, financial markets, and data analytics. I am open to opportunities in <strong>Shenzhen</strong> across <strong>quantitative finance</strong>, <strong>securities &amp; brokerage research</strong>, <strong>business &amp; data analytics</strong>, as well as <strong>operations or product</strong> roles—please feel free to <a href="mailto:13044955627@163.com">contact me via email</a>.`
     ],
     news: [
       {
         date: "2026.10",
-        html: `🏆 Awarded <a href="${POLYU_FINTECH_NEWS_URL}" target="_blank" rel="noopener noreferrer"><strong>National Third Prize in the 5th China Graduate FinTech Innovation Competition</strong></a> (featured by PolyU Dept. of Applied Mathematics).`,
-        extUrl: POLYU_FINTECH_NEWS_URL,
-        extLabel: "PolyU AMA News"
+        html: `🏆 Awarded <a href="${POLYU_FINTECH_NEWS_URL}" target="_blank" rel="noopener noreferrer"><strong>National Third Prize in the 5th China Graduate FinTech Innovation Competition</strong></a> (featured by PolyU Dept. of Applied Mathematics).`
       },
       {
         date: "2026.09",
@@ -567,9 +464,7 @@ window.SITE_CONTENT = {
       },
       {
         date: "2026.07",
-        html: `🥈 Won <strong>2nd Place at the AIDTN2605 National Project Summit</strong> for my Financial Research AI Workflow (Baidu Qianfan + GF Finance MCP).`,
-        proofId: "tarena2026",
-        proofLabel: "Certificate"
+        html: `🥈 Won <a href="${PROOF_URLS.tarena2026}" target="_blank" rel="noopener noreferrer"><strong>2nd Place at the AIDTN2605 National Project Summit</strong></a> for my Financial Research AI Workflow (Baidu Qianfan + GF Finance MCP).`
       },
       {
         date: "2026.01",
@@ -577,9 +472,7 @@ window.SITE_CONTENT = {
       },
       {
         date: "2025.09",
-        html: `🎓 Started my MSc in Quantitative Finance &amp; FinTech at <strong>The Hong Kong Polytechnic University</strong>.`,
-        proofId: "polyuOffer",
-        proofLabel: "Notice of Offer"
+        html: `🎓 Started my MSc in Quantitative Finance &amp; FinTech at <a href="${PROOF_URLS.polyuOffer}" target="_blank" rel="noopener noreferrer"><strong>The Hong Kong Polytechnic University</strong></a>.`
       },
       {
         date: "2025.06",
@@ -587,35 +480,23 @@ window.SITE_CONTENT = {
       },
       {
         date: "2025.06",
-        html: `🎓 Graduated from <strong>Jiangxi Normal University</strong> with an <strong>Honors Bachelor's Degree</strong>, Outstanding Graduate, and Outstanding Thesis honors.`,
-        proofId: "jxnuDocs",
-        proofLabel: "Degree & Verifications"
+        html: `🎓 Graduated from <strong>Jiangxi Normal University</strong> with an <button type="button" class="inline-proof-link" data-proof-open="jxnuDocs"><strong>Honors Bachelor's Degree</strong></button>, Outstanding Graduate, and Outstanding Thesis honors.`
       },
       {
         date: "2025.01",
-        html: `📄 Our co-authored paper <a href="https://doi.org/10.1016/j.frl.2024.106382" target="_blank" rel="noopener noreferrer"><em>CEO financial background and corporate financialization</em></a> was published in <strong>Finance Research Letters</strong> (SSCI Q1).`,
-        extUrl: "assets/papers/kang2025-ceo-financialization.pdf",
-        extLabel: "View PDF",
-        extIsPdf: true
+        html: `📄 Our co-authored paper <a href="${PROOF_URLS.paperFrlPdf}" target="_blank" rel="noopener noreferrer"><em>CEO financial background and corporate financialization</em></a> was published in <strong>Finance Research Letters</strong> (SSCI Q1).`
       },
       {
         date: "2024.08",
-        html: `🏛️ Completed the <strong>Interdisciplinary Summer School at Murray Edwards College, Cambridge</strong> with Grade <strong>A- (Excellent)</strong>, earning both Outstanding Individual and Winning Team recommendation letters.`,
-        proofId: "cambridge",
-        proofLabel: "Certs & References"
+        html: `🏛️ Completed the <button type="button" class="inline-proof-link" data-proof-open="cambridge"><strong>Interdisciplinary Summer School at Murray Edwards College, Cambridge</strong></button> with Grade <strong>A- (Excellent)</strong>, earning Outstanding Individual and Winning Team recommendation letters.`
       },
       {
         date: "2024.08",
-        html: `📄 Published my sole-author paper in <a href="https://doi.org/10.61935/aedmr.3.1.2024.p58" target="_blank" rel="noopener noreferrer"><strong>AEDMR 2024</strong></a> (EI indexed).`,
-        extUrl: "assets/papers/xu2024-digital-transformation-esg.pdf",
-        extLabel: "View PDF",
-        extIsPdf: true
+        html: `📄 Published my sole-author paper in <a href="${PROOF_URLS.paperEsgPdf}" target="_blank" rel="noopener noreferrer"><strong>AEDMR 2024</strong></a> (EI indexed).`
       },
       {
         date: "2024.06",
-        html: `🏆 Led our team to <strong>National First Prize</strong> in the 2024 National Enterprise Competition Simulation.`,
-        proofId: "enterprise2024",
-        proofLabel: "Certificate"
+        html: `🏆 Led our team to <a href="${PROOF_URLS.enterprise2024}" target="_blank" rel="noopener noreferrer"><strong>National First Prize</strong></a> in the 2024 National Enterprise Competition Simulation.`
       }
     ],
     publications: [
@@ -628,7 +509,7 @@ window.SITE_CONTENT = {
         venueHtml: `<em>Finance Research Letters</em>, Vol. 71, 106382, Jan 2025`,
         summary: "Using panel data of Chinese A-share listed firms from 2008 to 2022, we apply fixed-effects regression, robustness checks, and heterogeneity analysis to show that CEOs with financial backgrounds significantly increase corporate financialization via managerial overconfidence and alleviated financing constraints—especially in non-SOEs and low-cash-flow firms.",
         doi: "https://doi.org/10.1016/j.frl.2024.106382",
-        pdfUrl: "assets/papers/kang2025-ceo-financialization.pdf",
+        pdfUrl: PROOF_URLS.paperFrlPdf,
         roleTag: "SSCI Q1 · 2nd Author"
       },
       {
@@ -640,7 +521,7 @@ window.SITE_CONTENT = {
         venueHtml: `<em>Advances in Economic Development and Management Research (AEDMR)</em>, Vol. 3(1), pp. 58–63, Aug 2024`,
         summary: "Examines 24,643 Chinese A-share firm-year observations (2015–2021) by pairing text-mined annual-report digital transformation indices with Huazheng ESG ratings. Multiple regression, quantile regression, and Bootstrap resampling confirm a significant positive impact with a pronounced threshold amplification effect.",
         doi: "https://doi.org/10.61935/aedmr.3.1.2024.p58",
-        pdfUrl: "assets/papers/xu2024-digital-transformation-esg.pdf",
+        pdfUrl: PROOF_URLS.paperEsgPdf,
         roleTag: "EI · Sole Author"
       }
     ],
@@ -651,6 +532,7 @@ window.SITE_CONTENT = {
         category: "QUANT WORKBENCH",
         period: "Jan 2026 – Present",
         title: "QuantWork: Personal Quantitative Research Platform",
+        titleUrl: "https://quantwork.space",
         highlight: "🚀 Solo Full-Stack Launch · Product & Development",
         desc: "Independently built and deployed a web-based quantitative research workbench combining market and financial dashboards, custom factor libraries, and three practical backtesting modes (single-factor deciles, multi-factor, and signal strategies) with realistic trading constraints alongside an AI research assistant for data lookup and report drafting.",
         tags: ["Python", "SQL", "Backtesting", "AI Workflow"],
@@ -663,6 +545,7 @@ window.SITE_CONTENT = {
         category: "DERIVATIVES RISK CONTROL",
         period: "Jul – Aug 2026",
         title: "Commodity Options Risk Monitoring & Alert Prototype",
+        titleUrl: POLYU_FINTECH_NEWS_URL,
         highlight: "🏆 National 3rd Prize · 5th China Graduate FinTech Competition",
         desc: "Built a quantitative risk prototype covering 35 commodity option underlyings on cleaned 15-minute quotes. Constructed total-variance implied volatility surfaces and gridded Greeks surfaces, extracting 12 structural risk signals fed into a percentile-threshold state machine generating traceable Level 0–3 alerts.",
         tags: ["Python", "IV Surface", "Greeks", "Risk Control"],
@@ -685,11 +568,10 @@ window.SITE_CONTENT = {
         category: "AI WORKFLOW · MCP",
         period: "Jun – Jul 2026",
         title: "Financial Research AI Workflow (Qianfan + MCP)",
+        titleUrl: PROOF_URLS.tarena2026,
         highlight: "🥈 2nd Place · AIDTN2605 National Project Summit",
         desc: "Independently built an automated financial research workflow on Baidu Qianfan with intent classification and conditional branching, integrating Baidu Search and GF Securities Finance MCP to connect natural-language queries, live market tool calls, and structured research report generation.",
-        tags: ["Baidu Qianfan", "MCP", "Intent Routing", "Report Gen"],
-        proofId: "tarena2026",
-        proofLabel: "View Certificate"
+        tags: ["Baidu Qianfan", "MCP", "Intent Routing", "Report Gen"]
       },
       {
         featured: false,
@@ -752,46 +634,49 @@ window.SITE_CONTENT = {
       {
         logo: "assets/images/logo-polyu.png",
         logoAlt: "PolyU Emblem",
-        school: "The Hong Kong Polytechnic University",
+        schoolHtml: `<a href="${PROOF_URLS.polyuOffer}" target="_blank" rel="noopener noreferrer">The Hong Kong Polytechnic University</a>`,
         period: "Sep 2025 – Mar 2027 (Expected)",
-        degree: "MSc in Quantitative Finance & FinTech · Department of Applied Mathematics (Full-time)",
-        badges: ["GPA 4.0 / 4.3", "Top 5%", "AMA Outstanding Postgraduate Scholarship"],
-        detail: "Core coursework: Derivatives Pricing, Portfolio Management, Algorithmic Trading, Fixed Income & Credit Risk, Time Series Analysis, and Machine Learning / Deep Learning for Finance.",
-        proofId: "polyuOffer",
-        proofLabel: "Notice of Offer"
+        degreeHtml: `<a href="${PROOF_URLS.polyuOffer}" target="_blank" rel="noopener noreferrer">MSc in Quantitative Finance &amp; FinTech</a> · Department of Applied Mathematics (Full-time)`,
+        badges: [
+          { text: "GPA 4.0 / 4.3" },
+          { text: "Top 5%" },
+          { text: "AMA Outstanding Postgraduate Scholarship", amber: true }
+        ],
+        detail: "Core coursework: Derivatives Pricing, Portfolio Management, Algorithmic Trading, Fixed Income & Credit Risk, Time Series Analysis, and Machine Learning / Deep Learning for Finance."
       },
       {
         logo: "assets/images/logo-jxnu.png",
         logoAlt: "JXNU Emblem",
-        school: "Jiangxi Normal University",
+        schoolHtml: `<button type="button" class="inline-proof-link" data-proof-open="jxnuDocs">Jiangxi Normal University</button>`,
         period: "Sep 2021 – Jun 2025",
-        degree: "B.Mgt. in International Accounting (ISEC) · School of Finance (Full-time)",
-        badges: ["GPA 3.65 / 4.0", "Top 10%", "Honors Bachelor's Degree", "Outstanding Graduate & Thesis"],
-        detail: "Undergraduate Thesis: Impact of Corporate Social Responsibility on Green Innovation under Dual Carbon Goals — Empirical Evidence from Heavily Polluting A-Share Firms.",
-        proofId: "jxnuDocs",
-        proofLabel: "Degree & Verifications (5)",
-        extraPdfUrl: "assets/proofs/jxnu-transcript-en.pdf",
-        extraPdfLabel: "Official Transcript PDF"
+        degreeHtml: `<button type="button" class="inline-proof-link" data-proof-open="jxnuDocs">B.Mgt. in International Accounting (ISEC)</button> · School of Finance (Full-time)`,
+        badges: [
+          { text: "GPA 3.65 / 4.0", href: PROOF_URLS.jxnuTranscriptEn },
+          { text: "Top 10%" },
+          { text: "Honors Bachelor's Degree", amber: true, proofId: "jxnuDocs" },
+          { text: "Outstanding Graduate & Thesis", amber: true }
+        ],
+        detail: `Undergraduate Thesis: Impact of Corporate Social Responsibility on Green Innovation under Dual Carbon Goals; accompanied by <a href="${PROOF_URLS.jxnuTranscriptEn}" target="_blank" rel="noopener noreferrer">CHSI Official English Transcript</a> and <button type="button" class="inline-proof-link" data-proof-open="jxnuDocs">degree &amp; qualification verification reports</button>.`
       },
       {
         logo: "assets/images/logo-cambridge.png",
         logoAlt: "Cambridge Summer School Emblem",
-        school: "Interdisciplinary Summer School · Murray Edwards College, Cambridge",
+        schoolHtml: `<button type="button" class="inline-proof-link" data-proof-open="cambridge">Interdisciplinary Summer School · Murray Edwards College, Cambridge</button>`,
         period: "Aug 2024",
-        degree: "Business, Economics and Management Track · Summer Academic Programme",
-        badges: ["Grade A- (83 / 4.50 · Excellent)", "Outstanding Individual Ref.", "Winning Team Ref."],
-        detail: "Completed Cambridge seminars in Financial Economics and Game Theory; contributed to the winning final project presentation (Tesla Lithium Mining Analysis) and received two recommendation letters from Dr. Charles Roddie (Sidney Sussex College, University of Cambridge).",
-        proofId: "cambridge",
-        proofLabel: "Certs & References (4)"
+        degreeHtml: `<button type="button" class="inline-proof-link" data-proof-open="cambridge">Business, Economics and Management Track</button> · Summer Academic Programme`,
+        badges: [
+          { text: "Grade A- (83 / 4.50 · Excellent)", proofId: "cambridge" },
+          { text: "Outstanding Individual Ref.", amber: true, proofId: "cambridge" },
+          { text: "Winning Team Ref.", amber: true, proofId: "cambridge" }
+        ],
+        detail: "Completed Cambridge seminars in Financial Economics and Game Theory; contributed to the winning final project presentation (Tesla Lithium Mining Analysis) and received two recommendation letters from Dr. Charles Roddie (Sidney Sussex College, University of Cambridge)."
       }
     ],
     honors: [
       {
         date: "2026.10",
         text: `<a href="${POLYU_FINTECH_NEWS_URL}" target="_blank" rel="noopener noreferrer"><strong>National Third Prize</strong>, 5th China Graduate FinTech Innovation Competition</a>`,
-        level: "National",
-        extUrl: POLYU_FINTECH_NEWS_URL,
-        extLabel: "PolyU AMA News"
+        level: "National"
       },
       {
         date: "2026.09",
@@ -800,17 +685,13 @@ window.SITE_CONTENT = {
       },
       {
         date: "2026.07",
-        text: "<strong>Second Place</strong>, AIDTN2605 National Project Summit (Financial Research AI Workflow)",
-        level: "National",
-        proofId: "tarena2026",
-        proofLabel: "View Proof"
+        text: `<a href="${PROOF_URLS.tarena2026}" target="_blank" rel="noopener noreferrer"><strong>Second Place</strong>, AIDTN2605 National Project Summit</a> (Financial Research AI Workflow)`,
+        level: "National"
       },
       {
         date: "2025.06",
-        text: "<strong>Honors Bachelor's Degree, Outstanding Graduate &amp; Outstanding Thesis</strong>, JXNU",
-        level: "University",
-        proofId: "jxnuHonors",
-        proofLabel: "View Proof"
+        text: `<a href="${PROOF_URLS.jxnuHonors}" target="_blank" rel="noopener noreferrer"><strong>Honors Bachelor's Degree</strong></a>, <strong>Outstanding Graduate &amp; Outstanding Thesis</strong>, JXNU`,
+        level: "University"
       },
       {
         date: "2025.05",
@@ -819,17 +700,13 @@ window.SITE_CONTENT = {
       },
       {
         date: "2024.08",
-        text: "<strong>Outstanding Individual &amp; Winning Team</strong>, Cambridge Interdisciplinary Summer School (Grade A-, 2 Reference Letters)",
-        level: "International",
-        proofId: "cambridge",
-        proofLabel: "Certs & References"
+        text: `<button type="button" class="inline-proof-link" data-proof-open="cambridge"><strong>Outstanding Individual &amp; Winning Team</strong>, Cambridge Interdisciplinary Summer School</button> (Grade A-, 2 Reference Letters)`,
+        level: "International"
       },
       {
         date: "2024.06",
-        text: "<strong>National First Prize</strong>, 2024 National Enterprise Competition Simulation",
-        level: "National",
-        proofId: "enterprise2024",
-        proofLabel: "View Proof"
+        text: `<a href="${PROOF_URLS.enterprise2024}" target="_blank" rel="noopener noreferrer"><strong>National First Prize</strong>, 2024 National Enterprise Competition Simulation</a>`,
+        level: "National"
       },
       {
         date: "2024.05",
@@ -838,10 +715,8 @@ window.SITE_CONTENT = {
       },
       {
         date: "2024.05",
-        text: "<strong>Provincial First Prize</strong>, 9th EastMoney Cup National College Financial Challenge",
-        level: "Provincial",
-        proofId: "eastmoney2024",
-        proofLabel: "View Proof"
+        text: `<a href="${PROOF_URLS.eastmoney2024}" target="_blank" rel="noopener noreferrer"><strong>Provincial First Prize</strong>, 9th EastMoney Cup National College Financial Challenge</a>`,
+        level: "Provincial"
       }
     ],
     skills: [
@@ -855,9 +730,7 @@ window.SITE_CONTENT = {
       },
       {
         label: "Languages",
-        value: "Chinese (Native), English (<strong>IELTS 7.0</strong>, L 8.5 / S 7.0, CEFR C1, fluent academic reading & professional communication)",
-        proofId: "ielts",
-        proofLabel: "IELTS Report"
+        value: `Chinese (Native), English (<a href="${PROOF_URLS.ielts}" target="_blank" rel="noopener noreferrer"><strong>IELTS 7.0</strong></a>, L 8.5 / S 7.0, CEFR C1, fluent academic reading & professional communication)`
       }
     ]
   }

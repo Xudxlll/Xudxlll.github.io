@@ -1,9 +1,8 @@
 /* ==========================================================================
    Jiahao Xu (徐嘉皓) - Academic Homepage Interactivity
    - Default language: zh (Chinese), instant toggle to en (English)
-   - Language-aware interactive proof modal + direct PDF/news links
-   - Email click-to-copy toast
-   - Scroll-spy active section highlight & mobile nav drawer
+   - Clean inline underlined links (direct jump for single files, tabbed modal for multi-doc packs)
+   - Email click-to-copy toast & scroll-spy navigation
    ========================================================================== */
 
 (function () {
@@ -94,16 +93,15 @@
     }));
   }
 
-  function renderProofChip(proofId, label) {
-    if (!proofId) return "";
-    return `<button type="button" class="proof-chip" data-proof-open="${proofId}">${DOC_ICON_SVG}<span>${escapeHtml(label)}</span></button>`;
-  }
-
-  function renderExtChip(url, label, isPdf) {
-    if (!url) return "";
-    const cls = isPdf ? "ext-chip ext-chip--pdf" : "ext-chip";
-    const icon = isPdf ? DOC_ICON_SVG : EXT_ICON_SVG;
-    return `<a class="${cls}" href="${url}" target="_blank" rel="noopener noreferrer">${icon}<span>${escapeHtml(label)}</span></a>`;
+  function renderEduBadge(b) {
+    const cls = b.amber ? "edu-badge edu-badge--amber" : "edu-badge";
+    if (b.href) {
+      return `<a class="${cls}" href="${b.href}" target="_blank" rel="noopener noreferrer">${escapeHtml(b.text)}</a>`;
+    }
+    if (b.proofId) {
+      return `<button type="button" class="${cls}" data-proof-open="${b.proofId}">${escapeHtml(b.text)}</button>`;
+    }
+    return `<span class="${cls}">${escapeHtml(b.text)}</span>`;
   }
 
   function renderAll(lang) {
@@ -149,7 +147,6 @@
     setText("heading-internships", data.headings.internships);
     setText("heading-education", data.headings.education);
     setText("heading-honors", data.headings.honors);
-    setText("proof-hint", data.meta.proofHint);
     setText("proof-modal-open-text", data.meta.modalOpenNewTab);
     setText("proof-modal-privacy", data.meta.modalRedacted);
 
@@ -159,28 +156,21 @@
       aboutEl.innerHTML = data.aboutParagraphs.map((p) => `<p>${p}</p>`).join("");
     }
 
-    // 2. News
+    // 2. News (clean inline underlined links — no trailing buttons)
     const newsEl = document.getElementById("news-list");
     if (newsEl) {
       newsEl.innerHTML = data.news
-        .map((item) => {
-          const rowClass = item.proofId ? "news-item is-proof-row" : "news-item";
-          const rowAttr = item.proofId ? ` data-proof-row="${item.proofId}"` : "";
-          const chip = item.proofId
-            ? renderProofChip(item.proofId, item.proofLabel || data.meta.viewProof)
-            : item.extUrl
-              ? renderExtChip(item.extUrl, item.extLabel || data.meta.viewProof, item.extIsPdf)
-              : "";
-          return `
-          <div class="${rowClass}"${rowAttr}>
+        .map(
+          (item) => `
+          <div class="news-item">
             <span class="news-date">${item.date}</span>
-            <div class="news-text">${item.html}${chip}</div>
-          </div>`;
-        })
+            <div class="news-text">${item.html}</div>
+          </div>`
+        )
         .join("");
     }
 
-    // 3. Publications (DOI + Direct View PDF + uniform icon sizes)
+    // 3. Publications (DOI + direct View PDF + uniform 13px icons)
     const pubEl = document.getElementById("publication-list");
     if (pubEl) {
       pubEl.innerHTML = data.publications
@@ -221,12 +211,12 @@
     if (projEl) {
       projEl.innerHTML = data.projects
         .map((proj) => {
-          let actionHtml = "";
-          if (proj.linkUrl) {
-            actionHtml = `<a class="project-card__link" href="${proj.linkUrl}" target="_blank" rel="noopener noreferrer">${proj.linkLabel} &rarr;</a>`;
-          } else if (proj.proofId) {
-            actionHtml = `<button type="button" class="project-card__proof-btn" data-proof-open="${proj.proofId}">${DOC_ICON_SVG}<span>${escapeHtml(proj.proofLabel || data.meta.viewCert)}</span></button>`;
-          }
+          const titleHtml = proj.titleUrl
+            ? `<a href="${proj.titleUrl}" target="_blank" rel="noopener noreferrer">${proj.title}</a>`
+            : proj.title;
+          const linkHtml = proj.linkUrl
+            ? `<a class="project-card__link" href="${proj.linkUrl}" target="_blank" rel="noopener noreferrer">${proj.linkLabel} &rarr;</a>`
+            : "";
           return `
           <article class="project-card ${proj.featured ? "project-card--featured" : ""}">
             <div class="project-card__banner">
@@ -237,14 +227,14 @@
                 <span class="project-card__category">${proj.category}</span>
                 <span class="project-card__period">${proj.period}</span>
               </div>
-              <h3 class="project-card__title">${proj.title}</h3>
+              <h3 class="project-card__title">${titleHtml}</h3>
               ${proj.highlight ? `<div class="project-card__highlight">${proj.highlight}</div>` : ""}
               <p class="project-card__desc">${proj.desc}</p>
               <div class="project-card__footer">
                 <div class="tag-row">
                   ${proj.tags.map((t) => `<span class="mini-tag">${t}</span>`).join("")}
                 </div>
-                ${actionHtml}
+                ${linkHtml}
               </div>
             </div>
           </article>`;
@@ -274,75 +264,56 @@
         .join("");
     }
 
-    // 6. Education
+    // 6. Education (clean inline underlined links — no trailing buttons)
     const eduEl = document.getElementById("education-list");
     if (eduEl) {
       eduEl.innerHTML = data.education
-        .map((edu) => {
-          const cardClass = edu.proofId ? "edu-item edu-item--clickable" : "edu-item";
-          const cardAttr = edu.proofId ? ` data-proof-row="${edu.proofId}"` : "";
-          const chip = edu.proofId ? renderProofChip(edu.proofId, edu.proofLabel || data.meta.viewProof) : "";
-          const pdfChip = edu.extraPdfUrl ? renderExtChip(edu.extraPdfUrl, edu.extraPdfLabel, true) : "";
-          return `
-          <article class="${cardClass}"${cardAttr}>
+        .map(
+          (edu) => `
+          <article class="edu-item">
             <div class="edu-item__logo">
               <img src="${edu.logo}" alt="${escapeHtml(edu.logoAlt)}">
             </div>
             <div class="edu-item__body">
               <div class="edu-item__top">
-                <h3 class="edu-item__school">${edu.school}</h3>
+                <h3 class="edu-item__school">${edu.schoolHtml}</h3>
                 <span class="edu-item__period">${edu.period}</span>
               </div>
-              <p class="edu-item__degree">${edu.degree}</p>
+              <p class="edu-item__degree">${edu.degreeHtml}</p>
               <div class="edu-item__badges">
-                ${edu.badges
-                  .map(
-                    (b, idx) =>
-                      `<span class="edu-badge ${idx >= 2 ? "edu-badge--amber" : ""}">${b}</span>`
-                  )
-                  .join("")}
-                ${chip}
-                ${pdfChip}
+                ${edu.badges.map(renderEduBadge).join("")}
               </div>
               <p class="edu-item__detail">${edu.detail}</p>
             </div>
-          </article>`;
-        })
+          </article>`
+        )
         .join("");
     }
 
-    // 7. Honors & Skills
+    // 7. Honors & Skills (clean inline underlined links — no trailing buttons)
     const honorsEl = document.getElementById("honors-list");
     if (honorsEl) {
       honorsEl.innerHTML = data.honors
-        .map((h) => {
-          const rowClass = h.proofId ? "honor-item is-proof-row" : "honor-item";
-          const rowAttr = h.proofId ? ` data-proof-row="${h.proofId}"` : "";
-          const chip = h.proofId
-            ? renderProofChip(h.proofId, h.proofLabel || data.meta.viewProof)
-            : h.extUrl
-              ? renderExtChip(h.extUrl, h.extLabel || data.meta.viewProof, h.extIsPdf)
-              : "";
-          return `
-          <li class="${rowClass}"${rowAttr}>
+        .map(
+          (h) => `
+          <li class="honor-item">
             <span class="honor-item__date">${h.date}</span>
-            <span class="honor-item__text">${h.text}<span class="honor-level">${h.level}</span>${chip}</span>
-          </li>`;
-        })
+            <span class="honor-item__text">${h.text}<span class="honor-level">${h.level}</span></span>
+          </li>`
+        )
         .join("");
     }
 
     const skillsEl = document.getElementById("skills-card");
     if (skillsEl) {
       skillsEl.innerHTML = data.skills
-        .map((s) => {
-          const chip = s.proofId ? renderProofChip(s.proofId, s.proofLabel || data.meta.viewProof) : "";
-          return `
+        .map(
+          (s) => `
           <div class="skills-row">
             <span class="skills-row__label">${s.label}</span>
-            <span class="skills-row__value">${s.value}${chip}</span>
-          </div>`;
-        })
+            <span class="skills-row__value">${s.value}</span>
+          </div>`
+        )
         .join("");
     }
 
@@ -352,7 +323,6 @@
       metaEl.innerHTML = `<span>${data.meta.footerLeft}</span><span>${data.meta.footerRight}</span>`;
     }
 
-    // Refresh modal labels/language-aware tabs if open during language switch
     if (activeProofId) {
       renderProofModal();
     }
@@ -455,12 +425,10 @@
   }
 
   function bindEvents() {
-    // Language toggle buttons
     document.querySelectorAll(".lang-toggle__btn").forEach((btn) => {
       btn.addEventListener("click", () => setLanguage(btn.dataset.lang));
     });
 
-    // Mobile nav toggle
     const menuBtn = document.getElementById("mobile-menu-btn");
     const mobileNav = document.getElementById("mobile-nav");
     if (menuBtn && mobileNav) {
@@ -477,7 +445,6 @@
       });
     }
 
-    // Copy email
     const emailBtn = document.getElementById("copy-email-btn");
     if (emailBtn) {
       emailBtn.addEventListener("click", async () => {
@@ -487,7 +454,6 @@
       });
     }
 
-    // Proof preview delegation
     document.addEventListener("click", (e) => {
       if (e.target.closest("[data-modal-close]")) {
         closeProofModal();
@@ -505,16 +471,9 @@
       if (openBtn) {
         e.stopPropagation();
         openProofModal(openBtn.dataset.proofOpen, 0);
-        return;
-      }
-
-      const proofRow = e.target.closest("[data-proof-row]");
-      if (proofRow && !e.target.closest("a")) {
-        openProofModal(proofRow.dataset.proofRow, 0);
       }
     });
 
-    // Keyboard support for modal
     document.addEventListener("keydown", (e) => {
       if (!activeProofId) return;
       if (e.key === "Escape") {
@@ -529,7 +488,6 @@
       }
     });
 
-    // Scroll spy
     let ticking = false;
     window.addEventListener(
       "scroll",
