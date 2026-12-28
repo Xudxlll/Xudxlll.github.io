@@ -735,6 +735,15 @@ img {
   text-decoration-color: var(--accent-hover);
 }
 
+.about-body a strong,
+.news-text a strong,
+.honor-item__text a strong,
+.skills-row__value a strong,
+.edu-item a strong,
+.inline-proof-link strong {
+  color: inherit;
+}
+
 a.edu-badge,
 button.edu-badge {
   cursor: pointer;
