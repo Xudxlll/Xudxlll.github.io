@@ -390,15 +390,15 @@ window.SITE_CONTENT = {
     skills: [
       {
         label: "编程与量化建模",
-        value: "Python（熟练）、SQL、Excel、因子构建、策略回测、机器学习与深度学习金融建模"
+        value: "Python（熟练）、SQL、Excel，熟练使用 Tushare、聚宽、天勤量化等量化数据与交易 API 接口，具备因子构建、策略回测及机器学习/深度学习金融建模经验"
       },
       {
         label: "AI 工具与工作流",
-        value: "AI 工作流编排（百度千帆、MCP 工具调用）、日常使用 Codex / Antigravity 等 AI 工具协作开发与投研辅助"
+        value: "AI 工作流编排，日常使用 Codex / Antigravity 等 AI 工具协作开发与投研辅助"
       },
       {
         label: "语言能力",
-        value: `中文（母语）、英语（<a href="${PROOF_URLS.ielts}" target="_blank" rel="noopener noreferrer"><strong>雅思 IELTS 7.0</strong></a>，听力 8.5 / 口语 7.0，CEFR C1，可熟练开展英文文献阅读与工作交流）`
+        value: `中文（母语）、英语（<a href="${PROOF_URLS.ielts}" target="_blank" rel="noopener noreferrer"><strong>雅思 7.0</strong></a>，可熟练开展英文文献阅读与工作交流）`
       }
     ]
   },
@@ -722,15 +722,15 @@ window.SITE_CONTENT = {
     skills: [
       {
         label: "Quant & Data",
-        value: "Python (Proficient), SQL, Excel, Factor Modeling, Strategy Backtesting, Machine Learning & Deep Learning"
+        value: "Python (Proficient), SQL, Excel; proficient with Tushare, JoinQuant, and Tianqin (TqSdk) quantitative APIs; factor modeling, strategy backtesting, and machine learning / deep learning"
       },
       {
         label: "AI Tools & Workflows",
-        value: "AI Workflow Orchestration (Baidu Qianfan, MCP Tool Calls), AI-assisted development & research tooling (Codex, Antigravity)"
+        value: "AI workflow orchestration; daily use of Codex, Antigravity, and other AI tools for development and research assistance"
       },
       {
         label: "Languages",
-        value: `Chinese (Native), English (<a href="${PROOF_URLS.ielts}" target="_blank" rel="noopener noreferrer"><strong>IELTS 7.0</strong></a>, L 8.5 / S 7.0, CEFR C1, fluent academic reading & professional communication)`
+        value: `Chinese (Native), English (<a href="${PROOF_URLS.ielts}" target="_blank" rel="noopener noreferrer"><strong>IELTS 7.0</strong></a>, fluent academic reading & professional communication)`
       }
     ]
   }
