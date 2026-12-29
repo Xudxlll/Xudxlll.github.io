@@ -226,9 +226,12 @@ window.SITE_CONTENT = {
         category: "QUANTITATIVE RESEARCH",
         period: "2026.09 – 2026.11",
         title: "中证 1000 多因子选股研究",
+        titleUrl: "https://github.com/Xudxlll/csi1000-multifactor-research",
         highlight: "📈 RankICIR 年化 17.07% · 累计收益 35.52%",
         desc: "基于中证 1000 历史成分股日线构建候选因子库，对比 RankICIR 与 Elastic Net 滚动特征筛选（每年最多选 8 因子）。在含整手、佣金、印花税、滑点与 ST 约束的回测中（2024.11–2026.11，持股 50 只、20 日调仓）：RankICIR 最大回撤 16.64%；Elastic Net 年化 11.58%、最大回撤 13.97%。",
-        tags: ["Multi-Factor", "RankICIR", "Elastic Net", "A-Share"]
+        tags: ["Multi-Factor", "RankICIR", "Elastic Net", "A-Share"],
+        linkUrl: "https://github.com/Xudxlll/csi1000-multifactor-research",
+        linkLabel: "GitHub 开源仓库"
       },
       {
         featured: false,
@@ -558,9 +561,12 @@ window.SITE_CONTENT = {
         category: "QUANTITATIVE RESEARCH",
         period: "Sep – Nov 2026",
         title: "CSI 1000 Multi-Factor Equity Selection Study",
+        titleUrl: "https://github.com/Xudxlll/csi1000-multifactor-research",
         highlight: "📈 RankICIR 17.07% Ann. Return · 35.52% Cumulative",
         desc: "Constructed a factor library on historical CSI 1000 constituents comparing rolling RankICIR vs. Elastic Net selection (up to 8 factors/year). Under lot-size, commission, stamp duty, slippage, and ST filters (2024.11–2026.11, 50 stocks, 20-day rebalance): RankICIR achieved 16.64% MDD; Elastic Net achieved 11.58% ann. return with 13.97% MDD.",
-        tags: ["Multi-Factor", "RankICIR", "Elastic Net", "A-Share"]
+        tags: ["Multi-Factor", "RankICIR", "Elastic Net", "A-Share"],
+        linkUrl: "https://github.com/Xudxlll/csi1000-multifactor-research",
+        linkLabel: "GitHub Repository"
       },
       {
         featured: false,
