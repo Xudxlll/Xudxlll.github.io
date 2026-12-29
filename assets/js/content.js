@@ -390,7 +390,7 @@ window.SITE_CONTENT = {
     skills: [
       {
         label: "编程与量化建模",
-        value: "Python（熟练）、SQL、Excel，熟练使用 Tushare、聚宽、天勤量化等量化数据与交易 API 接口，具备因子构建、策略回测及机器学习/深度学习金融建模经验"
+        value: "Python（熟练）、SQL、Excel，熟练使用 Tushare、天勤量化等量化数据与交易 API 接口，具备因子构建、策略回测及机器学习/深度学习金融建模经验"
       },
       {
         label: "AI 工具与工作流",
@@ -722,7 +722,7 @@ window.SITE_CONTENT = {
     skills: [
       {
         label: "Quant & Data",
-        value: "Python (Proficient), SQL, Excel; proficient with Tushare, JoinQuant, and Tianqin (TqSdk) quantitative APIs; factor modeling, strategy backtesting, and machine learning / deep learning"
+        value: "Python (Proficient), SQL, Excel; proficient with Tushare and Tianqin (TqSdk) quantitative APIs; factor modeling, strategy backtesting, and machine learning / deep learning"
       },
       {
         label: "AI Tools & Workflows",
