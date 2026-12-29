@@ -8,6 +8,7 @@ const POLYU_FINTECH_NEWS_URL =
 
 const PROOF_URLS = {
   polyuOffer: "assets/proofs/proof-polyu-offer.jpg",
+  fintech2026: "assets/proofs/proof-fintech-2026.jpg",
   tarena2026: "assets/proofs/proof-tarena-2026.jpg",
   enterprise2024: "assets/proofs/proof-enterprise-2024.jpg",
   eastmoney2024: "assets/proofs/proof-eastmoney-2024.jpg",
@@ -213,7 +214,7 @@ window.SITE_CONTENT = {
         category: "DERIVATIVES RISK CONTROL",
         period: "2026.07 – 2026.08",
         title: "商品期权风险监控与预警原型",
-        titleUrl: POLYU_FINTECH_NEWS_URL,
+        titleUrl: PROOF_URLS.fintech2026,
         highlight: "🏆 第五届中国研究生金融科技创新大赛 全国三等奖",
         desc: "面向期货公司商品期权风控场景，开发覆盖 35 个商品品种的量化监控原型。清洗 15 分钟频报价，基于总方差框架拟合隐含波动率曲面与网格化 Greeks 风险曲面，提取期限结构、报价约束与 Greeks 集中度等 12 项证据，结合分位阈值与状态机输出 0–3 级可追溯预警。",
         tags: ["Python", "IV Surface", "Greeks", "Risk Control"],
@@ -349,7 +350,7 @@ window.SITE_CONTENT = {
     honors: [
       {
         date: "2026.10",
-        text: `<a href="${POLYU_FINTECH_NEWS_URL}" target="_blank" rel="noopener noreferrer"><strong>第五届中国研究生金融科技创新大赛 全国三等奖</strong></a>（商品期权风险监控与预警）`,
+        text: `<a href="${PROOF_URLS.fintech2026}" target="_blank" rel="noopener noreferrer"><strong>第五届中国研究生金融科技创新大赛 全国三等奖</strong></a>（商品期权风险监控与预警）`,
         level: "国家级"
       },
       {
@@ -551,7 +552,7 @@ window.SITE_CONTENT = {
         category: "DERIVATIVES RISK CONTROL",
         period: "Jul – Aug 2026",
         title: "Commodity Options Risk Monitoring & Alert Prototype",
-        titleUrl: POLYU_FINTECH_NEWS_URL,
+        titleUrl: PROOF_URLS.fintech2026,
         highlight: "🏆 National 3rd Prize · 5th China Graduate FinTech Competition",
         desc: "Built a quantitative risk prototype covering 35 commodity option underlyings on cleaned 15-minute quotes. Constructed total-variance implied volatility surfaces and gridded Greeks surfaces, extracting 12 structural risk signals fed into a percentile-threshold state machine generating traceable Level 0–3 alerts.",
         tags: ["Python", "IV Surface", "Greeks", "Risk Control"],
@@ -687,7 +688,7 @@ window.SITE_CONTENT = {
     honors: [
       {
         date: "2026.10",
-        text: `<a href="${POLYU_FINTECH_NEWS_URL}" target="_blank" rel="noopener noreferrer"><strong>National Third Prize</strong>, 5th China Graduate FinTech Innovation Competition</a>`,
+        text: `<a href="${PROOF_URLS.fintech2026}" target="_blank" rel="noopener noreferrer"><strong>National Third Prize</strong>, 5th China Graduate FinTech Innovation Competition</a>`,
         level: "National"
       },
       {
