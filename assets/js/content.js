@@ -10,6 +10,7 @@ const PROOF_URLS = {
   polyuOffer: "assets/proofs/proof-polyu-offer.jpg",
   fintech2026: "assets/proofs/proof-fintech-2026.jpg",
   tarena2026: "assets/proofs/proof-tarena-2026.jpg",
+  merit2024: "assets/proofs/proof-merit-2024.jpg",
   enterprise2024: "assets/proofs/proof-enterprise-2024.jpg",
   eastmoney2024: "assets/proofs/proof-eastmoney-2024.jpg",
   ielts: "assets/proofs/proof-ielts.jpg",
@@ -374,6 +375,11 @@ window.SITE_CONTENT = {
         level: "校级"
       },
       {
+        date: "2024.10",
+        text: `<a href="${PROOF_URLS.merit2024}" target="_blank" rel="noopener noreferrer"><strong>江西师范大学 2023–2024 学年度“三好学生”</strong></a>`,
+        level: "校级"
+      },
+      {
         date: "2024.08",
         text: `<button type="button" class="inline-proof-link" data-proof-open="cambridge"><strong>剑桥大学跨学科暑期学校 优秀个人 &amp; 优秀小组</strong></button>（总评 A-，获剑桥教授双封推荐信）`,
         level: "国际交流"
@@ -709,6 +715,11 @@ window.SITE_CONTENT = {
       {
         date: "2025.05",
         text: "<strong>First-Class Academic Scholarship (Senior Year)</strong>, Jiangxi Normal University",
+        level: "University"
+      },
+      {
+        date: "2024.10",
+        text: `<a href="${PROOF_URLS.merit2024}" target="_blank" rel="noopener noreferrer"><strong>Merit Student (2023–2024 Academic Year)</strong></a>, Jiangxi Normal University`,
         level: "University"
       },
       {
