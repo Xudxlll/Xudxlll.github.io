@@ -211,6 +211,11 @@
     if (projEl) {
       projEl.innerHTML = data.projects
         .map((proj) => {
+          const targetUrl = proj.titleUrl || proj.linkUrl || "";
+          const bannerImg = `<img src="${proj.image}" alt="${escapeHtml(proj.title)}" loading="lazy">`;
+          const bannerHtml = targetUrl
+            ? `<a href="${targetUrl}" target="_blank" rel="noopener noreferrer">${bannerImg}</a>`
+            : bannerImg;
           const titleHtml = proj.titleUrl
             ? `<a href="${proj.titleUrl}" target="_blank" rel="noopener noreferrer">${proj.title}</a>`
             : proj.title;
@@ -220,7 +225,7 @@
           return `
           <article class="project-card ${proj.featured ? "project-card--featured" : ""}">
             <div class="project-card__banner">
-              <img src="${proj.image}" alt="${escapeHtml(proj.title)}" loading="lazy">
+              ${bannerHtml}
             </div>
             <div class="project-card__body">
               <div class="project-card__meta">

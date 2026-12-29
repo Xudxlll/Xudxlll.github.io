@@ -920,7 +920,13 @@ button.edu-badge--amber:hover {
   overflow: hidden;
 }
 
+.project-card__banner a {
+  display: block;
+  text-decoration: none;
+}
+
 .project-card__banner img {
+  display: block;
   width: 100%;
   height: auto;
   aspect-ratio: 16 / 7;

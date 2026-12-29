@@ -260,9 +260,12 @@ window.SITE_CONTENT = {
         category: "PORTFOLIO OPTIMIZATION",
         period: "2025.10 – 2025.11",
         title: "多资产组合优化与滚动回测研究",
+        titleUrl: "https://github.com/Xudxlll/multi-asset-portfolio-backtest",
         highlight: "📊 955 交易日 · 5 档成本与协方差收缩对照",
         desc: "使用 Python 搭建 6 资产不做空、满仓及权重上限约束研究流程，对比等权、最小方差与最大夏普策略；实现 126 日滚动估计与月度再平衡，精细处理信号成交时序与持仓漂移，以夏普、最大回撤、VaR/CVaR 和换手率全面评估稳健性。",
-        tags: ["Mean-Variance", "Covariance Shrinkage", "VaR/CVaR", "Python"]
+        tags: ["Mean-Variance", "Covariance Shrinkage", "VaR/CVaR", "Python"],
+        linkUrl: "https://github.com/Xudxlll/multi-asset-portfolio-backtest",
+        linkLabel: "GitHub 开源仓库"
       }
     ],
     internships: [
@@ -595,9 +598,12 @@ window.SITE_CONTENT = {
         category: "PORTFOLIO OPTIMIZATION",
         period: "Oct – Nov 2025",
         title: "Multi-Asset Portfolio Optimization & Rolling Backtest",
+        titleUrl: "https://github.com/Xudxlll/multi-asset-portfolio-backtest",
         highlight: "📊 955 Trading Days · 5 Cost Tiers & Shrinkage Study",
         desc: "Implemented a 6-asset long-only, weight-capped Python research pipeline comparing Equal-Weight, Min-Variance, and Max-Sharpe strategies with 126-day rolling estimation and monthly rebalancing. Evaluated stability and implementation drag via Sharpe, MDD, VaR/CVaR, turnover, and covariance shrinkage.",
-        tags: ["Mean-Variance", "Covariance Shrinkage", "VaR/CVaR", "Python"]
+        tags: ["Mean-Variance", "Covariance Shrinkage", "VaR/CVaR", "Python"],
+        linkUrl: "https://github.com/Xudxlll/multi-asset-portfolio-backtest",
+        linkLabel: "GitHub Repository"
       }
     ],
     internships: [
